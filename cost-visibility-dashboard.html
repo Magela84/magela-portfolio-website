@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Azure Cost Visibility Dashboard — Magela Bobby Akinola</title>
+<meta name="description" content="Project detail: an Azure cost visibility dashboard built with React, Node.js, Express.js, Azure Cost Management APIs, Managed Identity, RBAC, Docker, ACR, and AKS." />
+<meta name="theme-color" content="#003135" />
+
+<!-- Favicon: inline azure-blue cloud, no file needed -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23003135'/%3E%3Cpath d='M11 22h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 10.5 14 4 4 0 0 0 11 22z' fill='none' stroke='%230fa4af' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%230fa4af'/%3E%3C/svg%3E" />
+
+<!-- Open Graph / social share -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Azure Cost Visibility Dashboard — Magela Bobby Akinola" />
+<meta property="og:description" content="Turning Azure cost data into actionable cloud insights." />
+<meta property="og:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Cost%20Visibility%20Dashboard" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Azure Cost Visibility Dashboard — Magela Bobby Akinola" />
+<meta name="twitter:description" content="Turning Azure cost data into actionable cloud insights." />
+<meta name="twitter:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Cost%20Visibility%20Dashboard" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><span class="dot"></span>Magela Bobby Akinola</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#top">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#projects">Featured Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#certs">Certifications</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a href="index.html#contact" class="cta">Get in touch</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light/dark theme">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="hero" id="top" style="padding: 90px 0 56px;">
+  <div class="wrap">
+    <span class="eyebrow reveal">// project detail · 02</span>
+    <h1 class="reveal">Azure Cost <span class="grad">Visibility Dashboard</span></h1>
+    <p class="hero-role reveal">Turning Azure Cost Data Into Actionable Cloud Insights</p>
+    <p class="hero-intro reveal" style="margin-bottom: 0;">
+      A centralized application for <strong>Azure cost visibility and optimization</strong> —
+      with secure, identity-based access to Azure cost data.
+    </p>
+  </div>
+</section>
+
+<!-- ============ PROJECT OVERVIEW ============ -->
+<section id="overview">
+  <div class="wrap">
+    <span class="eyebrow reveal">// project overview</span>
+    <h2 class="section-title reveal">Project Overview</h2>
+
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>Business Requirement</h4>
+        <p>
+          Provide users with a <strong>clear view of Azure spending</strong> while securely retrieving
+          cost information from Azure services.
+        </p>
+        <h4>Solution</h4>
+        <p>
+          The application combines a <strong>React frontend</strong> with <strong>Node.js and
+          Express.js</strong> backend services and Azure services for processing, authentication,
+          cost data, and deployment.
+        </p>
+      </div>
+      <div class="focus-card reveal">
+        <h3>Project at a glance</h3>
+        <ul class="spec-list">
+          <li><span class="k">Type</span><span class="v">Cost visibility app</span></li>
+          <li><span class="k">Frontend</span><span class="v">React</span></li>
+          <li><span class="k">Backend</span><span class="v">Node.js · Express.js</span></li>
+          <li><span class="k">Azure</span><span class="v">Cost Mgmt APIs · Functions</span></li>
+          <li><span class="k">Deploy</span><span class="v">Docker · ACR · AKS</span></li>
+        </ul>
+        <div class="detail-links">
+          <a href="https://github.com/Magela84/azure-cost-dashboard" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⤓ View Résumé</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNOLOGY STACK ============ -->
+<section id="stack">
+  <div class="wrap">
+    <span class="eyebrow reveal">// technology stack</span>
+    <h2 class="section-title reveal">Technology Stack</h2>
+
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <div class="head"><span class="ic">🖼️</span><h3>Frontend</h3></div>
+        <div class="skill-tags">
+          <span>React</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="head"><span class="ic">⚙️</span><h3>Backend</h3></div>
+        <div class="skill-tags">
+          <span>Node.js</span>
+          <span>Express.js</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="head"><span class="ic">☁️</span><h3>Azure</h3></div>
+        <div class="skill-tags">
+          <span>Azure Cost Management APIs</span>
+          <span>Azure Functions</span>
+          <span>Managed Identity</span>
+          <span>Azure RBAC</span>
+          <span>Azure Container Registry</span>
+          <span>Azure Kubernetes Service</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="head"><span class="ic">🐳</span><h3>Containerization</h3></div>
+        <div class="skill-tags">
+          <span>Docker</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECURITY ARCHITECTURE ============ -->
+<section id="security">
+  <div class="wrap">
+    <span class="eyebrow reveal">// security architecture</span>
+    <h2 class="section-title reveal">Security Architecture</h2>
+    <p class="section-lead reveal">
+      The application uses <strong>Managed Identity</strong> and <strong>Azure RBAC</strong> rather
+      than relying on hardcoded credentials.
+    </p>
+
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <span class="ic">🔑</span>
+        <h3>Passwordless authentication</h3>
+        <p>No embedded secrets or connection strings in code.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🔐</span>
+        <h3>Least privilege</h3>
+        <p>Permissions scoped to exactly what each service needs.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🛡️</span>
+        <h3>Reduced credential exposure</h3>
+        <p>Less reliance on long-lived, shareable credentials.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">☁️</span>
+        <h3>Azure-native security</h3>
+        <p>Identity flows managed by the platform itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLICATION FLOW ============ -->
+<section id="flow">
+  <div class="wrap approach-wrap">
+    <span class="eyebrow reveal">// application flow</span>
+    <h2 class="section-title reveal">Application Flow</h2>
+    <div class="pipeline pipeline--flow reveal" style="max-width: 520px; margin: 0 auto;">
+      <span class="node"><b>User</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>React Frontend</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Node.js / Express API</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Azure Functions / Azure Services</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Azure Cost Management APIs</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Cost Data</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUSINESS VALUE ============ -->
+<section id="value">
+  <div class="wrap">
+    <span class="eyebrow reveal">// business value</span>
+    <h2 class="section-title reveal">Business Value</h2>
+    <p class="section-lead reveal">The solution provides a foundation for:</p>
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <span class="ic">👀</span>
+        <h3>Cloud spending visibility</h3>
+        <p>Understand where cloud budget is going across the organization.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">📊</span>
+        <h3>Cost analysis</h3>
+        <p>Break down spend by service, resource, and team.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🎯</span>
+        <h3>Budget awareness</h3>
+        <p>Keep spending aligned with budget expectations.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">💡</span>
+        <h3>Optimization decisions</h3>
+        <p>Make informed choices about where to reduce cost.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">📈</span>
+        <h3>Executive reporting</h3>
+        <p>Communicate cloud spend clearly to leadership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUTURE IMPROVEMENTS ============ -->
+<section id="improvements">
+  <div class="wrap">
+    <span class="eyebrow reveal">// future improvements</span>
+    <h2 class="section-title reveal">Future Improvements</h2>
+    <p class="section-lead reveal">I would extend the application with:</p>
+    <div class="focus-card reveal">
+      <div class="skill-tags">
+        <span>Cost forecasting</span>
+        <span>Spending anomaly detection</span>
+        <span>Automated alerts</span>
+        <span>Multi-subscription reporting</span>
+        <span>Resource-level recommendations</span>
+        <span>Power BI integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I LEARNED ============ -->
+<section id="learnings">
+  <div class="wrap approach-wrap">
+    <span class="eyebrow reveal">// what I learned</span>
+    <h2 class="section-title reveal">What I Learned</h2>
+    <div class="approach-card reveal">
+      <p>
+        The project helped connect application development with cloud engineering. A cloud application
+        needs more than code — it also requires:
+      </p>
+      <p style="margin-top:18px; margin-bottom:0;">
+        <strong>Identity + Security + APIs + Containers + Monitoring + Cost Awareness</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="next">
+  <div class="wrap approach-wrap">
+    <span class="eyebrow reveal">// next</span>
+    <h2 class="section-title reveal">Want to see more?</h2>
+    <div class="reveal" style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+      <a href="index.html#projects" class="btn btn-primary">← Back to featured projects</a>
+      <a href="https://github.com/Magela84/azure-cost-dashboard" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Repository →</a>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⤓ View Résumé</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-socials">
+      <a href="https://www.linkedin.com/in/magela-akinola/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+      </a>
+      <a href="https://github.com/Magela84" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="mailto:akinola04z1@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+    <p>Designed &amp; built by Magela Bobby Akinola · <span class="mono">Azure Cloud Engineer</span></p>
+    <p style="margin-top:6px;opacity:0.6;">© <span id="year"></span> · Deployed with intent.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => links.classList.remove('open'))
+  );
+
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 6) * 60 + 'ms';
+    io.observe(el);
+  });
+
+  // Theme toggle (persisted)
+  const themeBtn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  const setTheme = (t) => {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'light' ? '☀️' : '🌙';
+    localStorage.setItem('theme', t);
+  };
+  const saved = localStorage.getItem('theme');
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  themeBtn.addEventListener('click', () =>
+    setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light')
+  );
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
