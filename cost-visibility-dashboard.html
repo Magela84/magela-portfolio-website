@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Azure Cost Visibility Dashboard — Magela Bobby Akinola</title>
-<meta name="description" content="Project detail: an Azure cost visibility dashboard built with React, Node.js, Express.js, Azure Cost Management APIs, Managed Identity, RBAC, Docker, ACR, and AKS." />
+<meta name="description" content="Project detail: an Azure cost visibility dashboard built with React, Azure Functions, Managed Identity, Microsoft Entra ID, Azure RBAC, and the Azure Cost Management API." />
 <meta name="theme-color" content="#003135" />
 
 <!-- Favicon: inline azure-blue cloud, no file needed -->
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Azure Cost Visibility Dashboard — Magela Bobby Akinola" />
 <meta property="og:description" content="Turning Azure cost data into actionable cloud insights." />
-<meta property="og:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Cost%20Visibility%20Dashboard" />
+<meta property="og:image" content="images/cost-overview.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Azure Cost Visibility Dashboard — Magela Bobby Akinola" />
 <meta name="twitter:description" content="Turning Azure cost data into actionable cloud insights." />
-<meta name="twitter:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Cost%20Visibility%20Dashboard" />
+<meta name="twitter:image" content="images/cost-overview.png" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -69,16 +69,24 @@
 
     <div class="detail-grid">
       <div class="reveal">
-        <h4>Business Requirement</h4>
+        <h4>Industry Relevance</h4>
         <p>
-          Provide users with a <strong>clear view of Azure spending</strong> while securely retrieving
-          cost information from Azure services.
+          Designed for <strong>finance, healthcare, insurance, and e-commerce</strong>, this
+          enterprise-ready dashboard delivers <strong>real-time Azure cost visibility</strong>,
+          <strong>AI-powered spend optimization</strong>, and <strong>automated resource
+          intelligence</strong> — helping organizations improve governance, reduce cloud waste,
+          and maintain compliance.
+        </p>
+        <h4>Business Problem</h4>
+        <p>
+          The business was facing increasing Azure costs because stakeholders lacked centralized
+          visibility into Azure spend.
         </p>
         <h4>Solution</h4>
         <p>
-          The application combines a <strong>React frontend</strong> with <strong>Node.js and
-          Express.js</strong> backend services and Azure services for processing, authentication,
-          cost data, and deployment.
+          I built an <strong>Azure Cost Automation Dashboard</strong> that gives stakeholders
+          visibility into Azure spend, spots idle or underutilized resources, and supports cost
+          optimization decisions.
         </p>
       </div>
       <div class="focus-card reveal">
@@ -86,14 +94,103 @@
         <ul class="spec-list">
           <li><span class="k">Type</span><span class="v">Cost visibility app</span></li>
           <li><span class="k">Frontend</span><span class="v">React</span></li>
-          <li><span class="k">Backend</span><span class="v">Node.js · Express.js</span></li>
-          <li><span class="k">Azure</span><span class="v">Cost Mgmt APIs · Functions</span></li>
-          <li><span class="k">Deploy</span><span class="v">Docker · ACR · AKS</span></li>
+          <li><span class="k">Backend</span><span class="v">Azure Functions</span></li>
+          <li><span class="k">Identity</span><span class="v">Entra ID · Managed Identity</span></li>
+          <li><span class="k">Access</span><span class="v">Azure RBAC</span></li>
         </ul>
         <div class="detail-links">
           <a href="https://github.com/Magela84/azure-cost-dashboard" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
           <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⤓ View Résumé</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREENSHOTS ============ -->
+<section id="screenshots">
+  <div class="wrap">
+    <span class="eyebrow reveal">// dashboard screenshots</span>
+    <h2 class="section-title reveal">Dashboard Views</h2>
+    <p class="section-lead reveal">Key features of the Azure Cost Visibility Dashboard in action.</p>
+
+    <div class="screenshot-grid">
+      <div class="screenshot-card reveal">
+        <div class="screenshot-img">
+          <img src="images/cost-overview.png" alt="Cost Overview dashboard showing Azure spending breakdown" loading="lazy" />
+        </div>
+        <h4>Cost Overview</h4>
+        <p>High-level view of Azure spending across subscriptions and services.</p>
+      </div>
+      <div class="screenshot-card reveal">
+        <div class="screenshot-img">
+          <img src="images/budget-alerts.png" alt="Budget Alerts configuration and notifications" loading="lazy" />
+        </div>
+        <h4>Budget Alerts</h4>
+        <p>Proactive notifications when spending approaches or exceeds budget thresholds.</p>
+      </div>
+      <div class="screenshot-card reveal">
+        <div class="screenshot-img">
+          <img src="images/forecasting.png" alt="Cost Forecasting predictions and trends" loading="lazy" />
+        </div>
+        <h4>Forecasting</h4>
+        <p>Predictive cost analysis to anticipate future Azure spending.</p>
+      </div>
+      <div class="screenshot-card reveal">
+        <div class="screenshot-img">
+          <img src="images/idle-resource-hunter.png" alt="Idle Resource Hunter identifying unused resources" loading="lazy" />
+        </div>
+        <h4>Idle Resource Hunter</h4>
+        <p>Identifies underutilized resources to optimize costs and reduce waste.</p>
+        <p style="margin-top:8px; color: inherit; opacity:0.85;">
+          It can also <strong>permanently delete the waste it finds</strong>. Select resources,
+          click <strong>Destroy selected</strong>, and confirm — each finding is deleted one by
+          one and the results (plus the audit trail) are shown.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES IN DEPTH ============ -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow reveal">// features in depth</span>
+    <h2 class="section-title reveal">Features in Depth</h2>
+
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>Scaling VMs Up / Down</h4>
+        <p>
+          The <strong>VM Scaling</strong> section lists every VM with its current size and the
+          sizes Azure reports as available for that VM. Pick a target size, click
+          <strong>Scale</strong>, and confirm.
+        </p>
+        <h4>Behavior &amp; safety</h4>
+        <ul class="spec-list">
+          <li><span class="k">In-place resize</span><span class="v">No downtime unless Azure rejects the target, then it falls back to deallocate → resize → start</span></li>
+          <li><span class="k">Confirmation</span><span class="v">All resize requests include confirm: true</span></li>
+          <li><span class="k">Audit trail</span><span class="v">Every resize is logged to an audit endpoint</span></li>
+          <li><span class="k">RBAC</span><span class="v">Service principal needs write rights on VMs</span></li>
+          <li><span class="k">Mock mode</span><span class="v">Run with MOCK_DATA=true to demo without Azure credentials</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h4>Right-Sizing Recommendations</h4>
+        <p>
+          Uses VM utilization (CPU + memory over 14 days) to flag over- and under-provisioned VMs:
+        </p>
+        <ul class="spec-list">
+          <li><span class="k">▼ downsize</span><span class="v">Saves money when utilization is below capacity</span></li>
+          <li><span class="k">▲ upsize</span><span class="v">Flags risk when utilization exceeds 85%</span></li>
+          <li><span class="k">Target band</span><span class="v">~35–80% CPU, ~50% memory</span></li>
+          <li><span class="k">Apply directly</span><span class="v">Reuses the VM Scaling resize flow</span></li>
+          <li><span class="k">Costs</span><span class="v">PAYG list prices (guidance, not billing)</span></li>
+        </ul>
+        <p>
+          In mock mode (<code>MOCK_DATA=true</code>) utilization comes from simulated values, so the
+          feature is fully demoable without Azure credentials.
+        </p>
       </div>
     </div>
   </div>
@@ -115,25 +212,24 @@
       <div class="skill-cat reveal">
         <div class="head"><span class="ic">⚙️</span><h3>Backend</h3></div>
         <div class="skill-tags">
-          <span>Node.js</span>
-          <span>Express.js</span>
+          <span>Azure Functions App</span>
+          <span>Serverless computing</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="head"><span class="ic">🔐</span><h3>Identity &amp; Access</h3></div>
+        <div class="skill-tags">
+          <span>Microsoft Entra ID</span>
+          <span>Managed Identity</span>
+          <span>Azure RBAC</span>
         </div>
       </div>
       <div class="skill-cat reveal">
         <div class="head"><span class="ic">☁️</span><h3>Azure</h3></div>
         <div class="skill-tags">
-          <span>Azure Cost Management APIs</span>
-          <span>Azure Functions</span>
-          <span>Managed Identity</span>
-          <span>Azure RBAC</span>
-          <span>Azure Container Registry</span>
-          <span>Azure Kubernetes Service</span>
-        </div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="head"><span class="ic">🐳</span><h3>Containerization</h3></div>
-        <div class="skill-tags">
-          <span>Docker</span>
+          <span>Azure Cost Management API</span>
+          <span>Cost Optimization</span>
+          <span>Authentication &amp; Authorization</span>
         </div>
       </div>
     </div>
@@ -146,8 +242,9 @@
     <span class="eyebrow reveal">// security architecture</span>
     <h2 class="section-title reveal">Security Architecture</h2>
     <p class="section-lead reveal">
-      The application uses <strong>Managed Identity</strong> and <strong>Azure RBAC</strong> rather
-      than relying on hardcoded credentials.
+      <strong>Managed Identity</strong> removes stored secrets. <strong>Entra ID</strong>
+      authenticates and issues a token, and <strong>RBAC</strong> enforces least-privilege
+      read-only access.
     </p>
 
     <div class="build-grid">
@@ -181,17 +278,17 @@
     <span class="eyebrow reveal">// application flow</span>
     <h2 class="section-title reveal">Application Flow</h2>
     <div class="pipeline pipeline--flow reveal" style="max-width: 520px; margin: 0 auto;">
-      <span class="node"><b>User</b></span>
+      <span class="node"><b>React Dashboard</b></span>
       <span class="arrow">↓</span>
-      <span class="node"><b>React Frontend</b></span>
+      <span class="node"><b>Function App (Managed Identity)</b></span>
       <span class="arrow">↓</span>
-      <span class="node"><b>Node.js / Express API</b></span>
+      <span class="node"><b>Entra ID → Access Token</b></span>
       <span class="arrow">↓</span>
-      <span class="node"><b>Azure Functions / Azure Services</b></span>
+      <span class="node"><b>Azure Cost Management API</b></span>
       <span class="arrow">↓</span>
-      <span class="node"><b>Azure Cost Management APIs</b></span>
+      <span class="node"><b>RBAC check → Cost Data</b></span>
       <span class="arrow">↓</span>
-      <span class="node"><b>Cost Data</b></span>
+      <span class="node"><b>Format &amp; return to dashboard</b></span>
     </div>
   </div>
 </section>
@@ -240,13 +337,28 @@
     <p class="section-lead reveal">I would extend the application with:</p>
     <div class="focus-card reveal">
       <div class="skill-tags">
-        <span>Cost forecasting</span>
+        <span>Database for historical trends</span>
+        <span>Email reports</span>
         <span>Spending anomaly detection</span>
         <span>Automated alerts</span>
         <span>Multi-subscription reporting</span>
         <span>Resource-level recommendations</span>
         <span>Power BI integration</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREREQUISITES ============ -->
+<section id="prereqs">
+  <div class="wrap">
+    <span class="eyebrow reveal">// prerequisites</span>
+    <h2 class="section-title reveal">Prerequisites</h2>
+    <div class="approach-card reveal">
+      <p style="margin-bottom:0;">
+        Azure subscription, Azure Functions App, Entra ID tenant, access to the Azure Cost
+        Management API, and appropriate RBAC permissions like <strong>Cost Management Reader</strong>.
+      </p>
     </div>
   </div>
 </section>
