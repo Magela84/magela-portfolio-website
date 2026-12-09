@@ -859,6 +859,118 @@
     padding: 0 22px 20px;
   }
 
+  /* ---------- Architecture figures ---------- */
+  .arch-figure {
+    background: #061c20;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 0 0 18px;
+  }
+  .arch-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .arch-figure figcaption {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    background: var(--bg-card);
+  }
+  .arch-figure figcaption strong { color: var(--text-dim); font-weight: 600; }
+
+  /* ---------- Case-study callouts & status ---------- */
+  .case-note {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--warm);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .case-note p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+  .case-note p + p { margin-top: 10px; }
+  .case-note strong { color: var(--text); font-weight: 600; }
+  .case-note.accent { border-left-color: var(--accent); }
+  .case-note.ok { border-left-color: var(--ok); }
+
+  .status-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+  }
+  .status-chip::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex: 0 0 auto;
+  }
+  .status-chip.planned { color: var(--text-faint); }
+  .status-chip.planned::before { background: var(--warm); }
+
+  .case-section-lead {
+    color: var(--text-dim);
+    max-width: 720px;
+    margin-bottom: 32px;
+    font-size: 1.02rem;
+  }
+
+  .why-service {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .why-service:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .why-service h3 { font-size: 1rem; font-weight: 650; margin-bottom: 8px; }
+  .why-service h3 span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .why-service p { color: var(--text-dim); font-size: 0.9rem; }
+
+  .project-card.is-featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-glow), var(--shadow);
+  }
+  .featured-flag {
+    position: absolute;
+    top: 12px; right: 12px;
+    z-index: 2;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+
   /* ---------- Reveal animation ---------- */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }

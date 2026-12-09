@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Enterprise Azure Finance Landing Zone — Magela Bobby Akinola</title>
-<meta name="description" content="Project detail: a secure Azure Finance Landing Zone built with Terraform and Infrastructure as Code — networking, compute, security, and monitoring." />
+<meta name="description" content="Case study: a secure Azure landing zone built with reusable Terraform modules — private networking, private AKS, private SQL, Key Vault, monitoring, backup, and CI validation." />
 <meta name="theme-color" content="#003135" />
 
 <!-- Favicon: inline azure-blue cloud, no file needed -->
@@ -13,7 +13,7 @@
 <!-- Open Graph / social share -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Enterprise Azure Finance Landing Zone — Magela Bobby Akinola" />
-<meta property="og:description" content="A secure Azure Finance Landing Zone built with Terraform and Infrastructure as Code." />
+<meta property="og:description" content="A secure Azure landing zone built with reusable Terraform modules, private networking, monitoring, and backup." />
 <meta property="og:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Finance%20Landing%20Zone" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -21,7 +21,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Enterprise Azure Finance Landing Zone — Magela Bobby Akinola" />
-<meta name="twitter:description" content="A secure Azure Finance Landing Zone built with Terraform and Infrastructure as Code." />
+<meta name="twitter:description" content="A secure Azure landing zone built with reusable Terraform modules, private networking, monitoring, and backup." />
 <meta name="twitter:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Finance%20Landing%20Zone" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -51,12 +51,13 @@
 <!-- ============ PAGE HEADER ============ -->
 <section class="hero" id="top" style="padding: 90px 0 56px;">
   <div class="wrap">
-    <span class="eyebrow reveal">// project detail · 01</span>
+    <span class="eyebrow reveal">// case study · 01</span>
     <h1 class="reveal">Enterprise Azure <span class="grad">Finance Landing Zone</span></h1>
-    <p class="hero-role reveal">Secure Infrastructure as Code for Financial Workloads</p>
+    <p class="hero-role reveal">Secure, modular infrastructure as code for regulated workloads</p>
     <p class="hero-intro reveal" style="margin-bottom: 0;">
-      A secure, repeatable Azure environment for development, staging, and production —
-      built entirely with <strong>Terraform and Infrastructure as Code</strong>.
+      A Terraform-built Azure environment for development, staging, and production: private
+      workloads, controlled administration, centralized telemetry, and defense-in-depth choices
+      that are visible in the repository.
     </p>
   </div>
 </section>
@@ -65,30 +66,50 @@
 <section id="overview">
   <div class="wrap">
     <span class="eyebrow reveal">// project overview</span>
-    <h2 class="section-title reveal">Project Overview</h2>
+    <h2 class="section-title reveal">The problem and the objective</h2>
 
     <div class="detail-grid">
       <div class="reveal">
-        <h4>Business Requirement</h4>
+        <h4>Business problem</h4>
         <p>
-          The organization needs <strong>secure Azure environments</strong> for development, staging,
-          and production without relying on inconsistent manual configuration.
+          A regulated financial workload needs separate development, staging, and production
+          environments, but manual portal configuration creates drift, inconsistent security
+          settings, and environments that are difficult to review or rebuild.
+        </p>
+        <h4>Objective</h4>
+        <p>
+          Build a <strong>repeatable Azure landing zone</strong> where networking, compute, data,
+          and monitoring are defined as code, private by default, and deployable from the same
+          module set. The design had to demonstrate environment isolation, least privilege,
+          private data connectivity, centralized logging, and recoverability.
         </p>
         <h4>Solution</h4>
         <p>
-          I designed an Azure Landing Zone using <strong>Terraform modules</strong> to separate
-          infrastructure responsibilities into networking, compute, and monitoring components.
+          I composed four reusable Terraform modules behind a root module, with environment
+          entry points for development, staging, and production. The modules provision a segmented
+          VNet, private Linux VMs managed through Bastion, a private AKS cluster, a private SQL
+          endpoint, Key Vault, a firewalled storage account, Log Analytics, Azure Monitor Agent,
+          a Recovery Services Vault, and Azure Policy.
         </p>
+        <div class="status-row">
+          <span class="status-chip">Terraform code verified</span>
+          <span class="status-chip">CI validation verified</span>
+          <span class="status-chip planned">Remote state planned</span>
+          <span class="status-chip planned">Plan / apply in CI planned</span>
+        </div>
       </div>
       <div class="focus-card reveal">
         <h3>Project at a glance</h3>
         <ul class="spec-list">
-          <li><span class="k">Type</span><span class="v">Infrastructure as Code</span></li>
-          <li><span class="k">Stack</span><span class="v">Terraform · Azure</span></li>
-          <li><span class="k">State</span><span class="v">Remote state · Locked</span></li>
-          <li><span class="k">Environments</span><span class="v">Dev · Staging · Prod</span></li>
-          <li><span class="k">Security</span><span class="v">Zero Trust · Least privilege</span></li>
+          <li><span class="k">Type</span><span class="v">Azure landing zone</span></li>
+          <li><span class="k">IaC</span><span class="v">Terraform · azurerm</span></li>
+          <li><span class="k">State</span><span class="v">Local · remote backend planned</span></li>
+          <li><span class="k">Structure</span><span class="v">Dev · Staging · Prod entry points</span></li>
+          <li><span class="k">Network</span><span class="v">VNet · subnets · NSGs · Bastion</span></li>
+          <li><span class="k">Compute</span><span class="v">Private VMs · private AKS</span></li>
+          <li><span class="k">Data</span><span class="v">Azure SQL · private endpoint</span></li>
           <li><span class="k">Monitoring</span><span class="v">Azure Monitor · AMA · DCR</span></li>
+          <li><span class="k">Recovery</span><span class="v">Recovery Vault · daily backup</span></li>
         </ul>
         <div class="detail-links">
           <a href="https://github.com/Magela84/terraform-azure-finance-landing-zone" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
@@ -99,157 +120,397 @@
   </div>
 </section>
 
-<!-- ============ CORE ARCHITECTURE ============ -->
+<!-- ============ ARCHITECTURE ============ -->
 <section id="architecture">
   <div class="wrap">
-    <span class="eyebrow reveal">// core architecture</span>
-    <h2 class="section-title reveal">Core Architecture</h2>
-    <p class="section-lead reveal">Infrastructure responsibilities separated into focused Terraform modules.</p>
+    <span class="eyebrow reveal">// architecture</span>
+    <h2 class="section-title reveal">Architecture</h2>
+    <p class="case-section-lead reveal">
+      The VNet is the backbone. Workload VMs have no public IP addresses, administrative access
+      terminates at Azure Bastion, and the data tier is reachable only through a private endpoint
+      and private DNS. A private AKS cluster shares the development subnet, and all telemetry
+      flows to a central Log Analytics workspace.
+    </p>
+
+    <figure class="arch-figure reveal">
+      <img src="images/architecture-finance-landing-zone.svg" alt="Architecture diagram of the Azure Finance Landing Zone showing Terraform modules, a segmented virtual network, private VMs, private AKS, Azure Bastion, private SQL, Key Vault, storage, Log Analytics, backup, and Azure Policy." loading="lazy" />
+      <figcaption>
+        <strong>Figure 1 — Verified architecture.</strong> Based on the Terraform modules in the
+        public repository. Resource names and subnet ranges shown are the values defined in code.
+        The diagram does not imply a live production deployment.
+      </figcaption>
+    </figure>
 
     <div class="skills-grid">
       <div class="skill-cat reveal">
         <div class="head"><span class="ic">🌐</span><h3>Networking</h3></div>
         <div class="skill-tags">
-          <span>Azure Virtual Network</span>
-          <span>Dedicated subnets</span>
+          <span>Virtual Network · 10.0.0.0/16</span>
+          <span>Dev / staging / prod subnets</span>
+          <span>Data subnet</span>
+          <span>AzureBastionSubnet · /27</span>
           <span>Network Security Groups</span>
-          <span>Azure Bastion</span>
-          <span>Private workload networking</span>
+          <span>Private DNS zone</span>
         </div>
       </div>
       <div class="skill-cat reveal">
         <div class="head"><span class="ic">🖥️</span><h3>Compute</h3></div>
         <div class="skill-tags">
-          <span>Ubuntu Linux Virtual Machines</span>
-          <span>Private network interfaces</span>
-          <span>Boot diagnostics</span>
+          <span>Ubuntu 22.04 Linux VMs</span>
+          <span>Standard_B2s</span>
+          <span>Private NICs · no public IP</span>
+          <span>SSH key authentication</span>
+          <span>Private AKS cluster</span>
+          <span>2 × Standard_D2s_v5 · Azure CNI</span>
         </div>
       </div>
       <div class="skill-cat reveal">
-        <div class="head"><span class="ic">🔐</span><h3>Security</h3></div>
+        <div class="head"><span class="ic">🔐</span><h3>Security &amp; identity</h3></div>
         <div class="skill-tags">
+          <span>Azure Bastion · Basic</span>
           <span>Azure RBAC</span>
-          <span>Azure Key Vault</span>
-          <span>Least-privilege access</span>
-          <span>Zero Trust principles</span>
+          <span>Managed identity for AKS</span>
+          <span>Azure Key Vault · RBAC</span>
+          <span>Storage firewall · deny by default</span>
+          <span>Azure Policy</span>
         </div>
       </div>
       <div class="skill-cat reveal">
-        <div class="head"><span class="ic">📊</span><h3>Monitoring</h3></div>
+        <div class="head"><span class="ic">📊</span><h3>Monitoring &amp; recovery</h3></div>
         <div class="skill-tags">
           <span>Azure Monitor</span>
           <span>Azure Monitor Agent</span>
           <span>Data Collection Rules</span>
-          <span>Log Analytics Workspace</span>
+          <span>Log Analytics · 30-day retention</span>
+          <span>Key Vault diagnostic logs</span>
+          <span>Recovery Services Vault</span>
+          <span>Daily VM backup · 30 days</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ SECURITY DECISIONS ============ -->
-<section id="security-decisions">
+<!-- ============ TECHNOLOGY DECISIONS ============ -->
+<section id="decisions">
   <div class="wrap">
-    <span class="eyebrow reveal">// security decisions</span>
-    <h2 class="section-title reveal">Security Decisions</h2>
-    <p class="section-lead reveal">Key choices made to keep the environment secure by design.</p>
+    <span class="eyebrow reveal">// technology decisions</span>
+    <h2 class="section-title reveal">Why these services</h2>
+    <p class="case-section-lead reveal">
+      Each service is present in the code and addresses a specific design requirement rather than
+      being added for breadth.
+    </p>
 
     <div class="build-grid">
-      <div class="build-card qa-card reveal">
-        <h3>Private VMs?</h3>
-        <p>The workload VMs do not require direct public exposure. Administrative access is provided through Azure Bastion.</p>
+      <div class="why-service reveal">
+        <h3><span>Infrastructure as code</span>Terraform modules</h3>
+        <p>
+          The same networking, compute, monitoring, and data definitions are reused across
+          environments. Modules make dependencies explicit and keep the root configuration
+          readable.
+        </p>
       </div>
-      <div class="build-card qa-card reveal">
-        <h3>Azure Bastion?</h3>
-        <p>It provides secure administrative access without requiring a public IP on each workload VM.</p>
+      <div class="why-service reveal">
+        <h3><span>Network isolation</span>VNet, subnets, NSGs</h3>
+        <p>
+          Subnets separate development, staging, production, data, and Bastion traffic. NSGs
+          provide an explicit traffic boundary, including a dedicated NSG on the data subnet.
+        </p>
       </div>
-      <div class="build-card qa-card reveal">
-        <h3>RBAC?</h3>
-        <p>RBAC allows permissions to be granted based on the responsibilities of users and workloads.</p>
+      <div class="why-service reveal">
+        <h3><span>Administrative access</span>Azure Bastion</h3>
+        <p>
+          Bastion provides browser-based SSH without exposing a public IP on each workload VM.
+          It is the only component with a public IP in the design.
+        </p>
       </div>
-      <div class="build-card qa-card reveal">
-        <h3>Key Vault?</h3>
-        <p>Sensitive information should not be embedded directly in application code or configuration.</p>
+      <div class="why-service reveal">
+        <h3><span>Container platform</span>Private AKS</h3>
+        <p>
+          A private cluster keeps the Kubernetes API server off the public internet. Azure CNI
+          integrates pods with the VNet, and a user-assigned managed identity avoids stored
+          service-principal credentials.
+        </p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Private data access</span>Azure SQL + Private Endpoint</h3>
+        <p>
+          The SQL server is reached through a private endpoint in the data subnet, with a
+          <code>privatelink.database.windows.net</code> zone for name resolution. TLS 1.2 is
+          enforced.
+        </p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Secrets &amp; data protection</span>Key Vault + storage firewall</h3>
+        <p>
+          Key Vault uses Azure RBAC for secret access. The storage account denies public network
+          access by default, allows only the workload subnet, enforces HTTPS and TLS 1.2, and
+          disables shared-key access.
+        </p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Observability</span>Monitor, AMA, DCR, Log Analytics</h3>
+        <p>
+          A Data Collection Rule defines which syslog and performance counters are collected and
+          where they are sent. Log Analytics centralizes the data for KQL queries and
+          troubleshooting.
+        </p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Recoverability &amp; governance</span>Recovery Vault + Azure Policy</h3>
+        <p>
+          A geo-redundant Recovery Services Vault protects the VM with a daily, 30-day retention
+          policy. Azure Policy is used to restrict deployments to approved regions.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ INFRASTRUCTURE AS CODE ============ -->
-<section id="iac">
+<!-- ============ IMPLEMENTATION ============ -->
+<section id="implementation">
   <div class="wrap">
-    <span class="eyebrow reveal">// infrastructure as code</span>
-    <h2 class="section-title reveal">Infrastructure as Code</h2>
+    <span class="eyebrow reveal">// implementation</span>
+    <h2 class="section-title reveal">How it is built and deployed</h2>
 
-    <div class="about-grid">
+    <div class="detail-grid">
       <div class="reveal">
-        <h4>Why Terraform</h4>
+        <h4>Module composition</h4>
         <p>
-          Defining the landing zone as code makes the environment <strong>repeatable, version-controlled,
-          and reviewable</strong>. The same modules deploy to dev, staging, and production without
-          manual drift between environments.
+          The root <code>main.tf</code> wires the modules together. <code>module.networking</code>
+          creates the VNet, subnets, NSGs, public IP, and Bastion and exposes the resource group,
+          subnet IDs, and VNet ID. <code>module.compute</code> consumes the development subnet to
+          create the private VM, Key Vault, storage account, and private AKS cluster.
+          <code>module.monitoring</code> consumes the VM and Key Vault IDs, and
+          <code>module.data</code> consumes the data subnet and VNet ID for the private SQL path.
         </p>
-        <h4>What Terraform provides</h4>
-        <ul class="detail-ul">
-          <li>Repeatable deployments</li>
-          <li>Version-controlled infrastructure</li>
-          <li>Reusable modules</li>
-          <li>Consistent environments</li>
-          <li>Reduced manual configuration</li>
-        </ul>
+        <h4>Environment entry points</h4>
+        <p>
+          The repository contains <code>environments/dev</code>, <code>environments/staging</code>,
+          and <code>environments/prod</code> entry points. Staging overrides subnet ranges, and
+          production passes its own environment value. The dev entry point is currently a stub,
+          and full isolation still depends on separate state, naming, and subscription scope.
+        </p>
+        <h4>Validation pipeline</h4>
+        <div class="pipeline" style="margin-bottom:18px;">
+          <span class="node"><b>terraform fmt -check</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>terraform init -backend=false</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>terraform validate</b></span>
+        </div>
+        <p style="margin-bottom:0;">
+          The GitHub Actions workflow authenticates to Azure with OIDC and runs formatting,
+          initialization, and validation on pushes and pull requests. It intentionally does not
+          run <code>plan</code> or <code>apply</code>; deployment is currently performed from an
+          operator session.
+        </p>
       </div>
+
       <div class="focus-card reveal">
-        <h3>Monitoring Pipeline</h3>
-        <p style="color: var(--text-dim); margin-bottom: 14px;">Telemetry flows from each VM to centralized analytics:</p>
-        <div class="pipeline">
-          <span class="node"><b>VM</b></span>
+        <h3>Deployment status</h3>
+        <ul class="spec-list">
+          <li><span class="k">Terraform</span><span class="v">Modules + root module</span></li>
+          <li><span class="k">CI</span><span class="v">fmt · init · validate</span></li>
+          <li><span class="k">State</span><span class="v">Local state file</span></li>
+          <li><span class="k">Remote backend</span><span class="v">Not configured</span></li>
+          <li><span class="k">Plan / apply</span><span class="v">Manual</span></li>
+          <li><span class="k">Provider</span><span class="v">azurerm ≥ 3.0</span></li>
+          <li><span class="k">Region</span><span class="v">eastus (default)</span></li>
+        </ul>
+        <div class="case-note" style="margin-bottom:0;">
+          <p>
+            <strong>State note:</strong> the repository does not define an <code>azurerm</code>
+            backend block. The landing zone uses local state today; an Azure Storage backend with
+            state locking is the next step before team use.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section id="security">
+  <div class="wrap">
+    <span class="eyebrow reveal">// security</span>
+    <h2 class="section-title reveal">Security decisions</h2>
+    <p class="case-section-lead reveal">
+      The design applies defense in depth across network, identity, data, and administration.
+      These are implementation choices, not a claim of formal certification.
+    </p>
+
+    <div class="build-grid">
+      <div class="build-card qa-card reveal">
+        <h3>private workload VMs?</h3>
+        <p>
+          The VM NIC has no public IP. SSH is key-only, password authentication is disabled, and
+          the NSG limits SSH to a trusted source range.
+        </p>
+      </div>
+      <div class="build-card qa-card reveal">
+        <h3>Azure Bastion?</h3>
+        <p>
+          Bastion provides administrative access without putting a public IP on every workload
+          VM, reducing the exposed attack surface.
+        </p>
+      </div>
+      <div class="build-card qa-card reveal">
+        <h3>a private SQL endpoint?</h3>
+        <p>
+          The SQL server is not reached over the public internet. A private endpoint and private
+          DNS zone keep the data path inside the VNet.
+        </p>
+      </div>
+      <div class="build-card qa-card reveal">
+        <h3>Key Vault with RBAC?</h3>
+        <p>
+          Secrets are centralized in Key Vault and access is controlled with Azure RBAC rather
+          than embedding credentials in code or configuration.
+        </p>
+      </div>
+      <div class="build-card qa-card reveal">
+        <h3>a storage firewall?</h3>
+        <p>
+          The storage account denies public access by default, allows the workload subnet, requires
+          HTTPS and TLS 1.2, and disables shared-key authorization.
+        </p>
+      </div>
+      <div class="build-card qa-card reveal">
+        <h3>Azure Policy?</h3>
+        <p>
+          An allowed-locations policy assignment restricts deployments to approved regions. The
+          assignment in the repository uses a placeholder subscription ID and must be completed
+          before enforcement.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONITORING ============ -->
+<section id="monitoring">
+  <div class="wrap">
+    <span class="eyebrow reveal">// monitoring &amp; operations</span>
+    <h2 class="section-title reveal">Monitoring and recovery</h2>
+
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>Telemetry pipeline</h4>
+        <div class="pipeline" style="margin-bottom:20px;">
+          <span class="node"><b>Linux VM</b></span>
           <span class="arrow">→</span>
           <span class="node"><b>Azure Monitor Agent</b></span>
           <span class="arrow">→</span>
           <span class="node"><b>Data Collection Rule</b></span>
           <span class="arrow">→</span>
-          <span class="node"><b>Azure Monitor / Log Analytics</b></span>
+          <span class="node"><b>Log Analytics</b></span>
         </div>
-        <p style="color: var(--text-faint); font-size: 0.9rem; margin-top: 14px; margin-bottom: 0;">
-          This provides centralized visibility into infrastructure telemetry and supports troubleshooting.
+        <p>
+          The DCR collects syslog facilities such as <code>auth</code>, <code>authpriv</code>,
+          <code>kern</code>, and <code>syslog</code> at warning level and above, plus CPU and
+          available-memory performance counters sampled every 60 seconds.
         </p>
+        <h4>Audit and recovery</h4>
+        <p style="margin-bottom:0;">
+          Key Vault diagnostic settings stream <code>AuditEvent</code> logs and all metrics to the
+          same Log Analytics workspace. A geo-redundant Recovery Services Vault protects the VM
+          with a daily backup at 23:00 UTC and 30-day retention.
+        </p>
+      </div>
+      <div class="focus-card reveal">
+        <h3>Operational scope</h3>
+        <div class="skill-tags">
+          <span>Log Analytics · 30-day retention</span>
+          <span>Syslog collection</span>
+          <span>Performance counters</span>
+          <span>Key Vault audit logs</span>
+          <span>Geo-redundant backup</span>
+          <span>Daily backup policy</span>
+          <span>KQL-ready workspace</span>
+        </div>
+        <div class="case-note accent" style="margin-bottom:0;">
+          <p>
+            <strong>Not yet implemented:</strong> alert rules, dashboards, and automated
+            remediation are not defined in the repository. The workspace and data collection
+            pipeline are in place to support them.
+          </p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WHAT I LEARNED ============ -->
-<section id="learnings">
-  <div class="wrap approach-wrap">
-    <span class="eyebrow reveal">// what I learned</span>
-    <h2 class="section-title reveal">What I Learned</h2>
-    <div class="approach-card reveal">
+<!-- ============ VERIFIED RESULTS ============ -->
+<section id="results">
+  <div class="wrap">
+    <span class="eyebrow reveal">// verified results</span>
+    <h2 class="section-title reveal">What the repository proves</h2>
+    <p class="case-section-lead reveal">
+      No production uptime, savings, or SLA figures are claimed here. These are the concrete
+      outcomes that can be checked in the code and workflow.
+    </p>
+
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Modular IaC</h3>
+        <p>Four reusable modules — networking, compute, monitoring, and data — composed by a root module.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Private-by-default design</h3>
+        <p>No public IP on workload VMs, Bastion-only administration, private SQL endpoint, firewalled storage, and a private AKS cluster.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Centralized visibility</h3>
+        <p>AMA, DCR, Log Analytics, and Key Vault diagnostic settings are defined together.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Recovery and governance</h3>
+        <p>Geo-redundant Recovery Services Vault, daily backup policy, and an allowed-locations policy assignment.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>CI validation gate</h3>
+        <p>GitHub Actions runs <code>terraform fmt -check</code>, <code>init -backend=false</code>, and <code>validate</code> with OIDC login.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Environment structure</h3>
+        <p>Separate staging and production entry points with variable-driven subnet ranges.</p>
+      </div>
+    </div>
+
+    <div class="case-note reveal">
       <p>
-        This project helped me understand that cloud engineering is not simply about creating Azure
-        resources. A production-oriented environment requires consideration of:
-      </p>
-      <p style="margin-top:18px; margin-bottom:0;">
-        <strong>Security + Networking + Identity + Automation + Monitoring + Governance</strong>
+        <strong>Honest scope:</strong> the repository contains no Terraform plan/apply output and
+        no production metrics. The private AKS and SQL resources are defined in Terraform, not
+        proven as live deployments by the repository. The dev entry point is a stub. Remote state,
+        plan/apply automation, alerting, and dashboarding remain planned work.
       </p>
     </div>
   </div>
 </section>
 
-<!-- ============ FUTURE IMPROVEMENTS ============ -->
+<!-- ============ NEXT STEPS ============ -->
 <section id="improvements">
   <div class="wrap">
-    <span class="eyebrow reveal">// future improvements</span>
-    <h2 class="section-title reveal">Future Improvements</h2>
-    <p class="section-lead reveal">Next steps to harden and extend the landing zone.</p>
+    <span class="eyebrow reveal">// next steps</span>
+    <h2 class="section-title reveal">Next engineering steps</h2>
+    <p class="case-section-lead reveal">The remaining work is about making the environment team-ready and easier to operate.</p>
     <div class="focus-card reveal">
       <div class="skill-tags">
-        <span>Azure Policy</span>
+        <span>Azure Storage remote backend + state locking</span>
+        <span>Separate state and naming per environment</span>
+        <span>Terraform plan/apply pipeline with approvals</span>
+        <span>Replace placeholder subscription ID in policy</span>
+        <span>Alert rules and dashboards</span>
         <span>Microsoft Defender for Cloud</span>
-        <span>CI/CD deployment pipelines</span>
-        <span>Automated compliance checks</span>
-        <span>Private Endpoints</span>
-        <span>Centralized governance</span>
-        <span>Automated security reporting</span>
+        <span>Azure Firewall</span>
+        <span>More workload modules</span>
       </div>
     </div>
   </div>
@@ -259,11 +520,12 @@
 <section id="next">
   <div class="wrap approach-wrap">
     <span class="eyebrow reveal">// next</span>
-    <h2 class="section-title reveal">Want to see more?</h2>
+    <h2 class="section-title reveal">See the code or the other case studies</h2>
     <div class="reveal" style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
-      <a href="index.html#projects" class="btn btn-primary">← Back to featured projects</a>
-      <a href="https://github.com/Magela84/terraform-azure-finance-landing-zone" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Repository →</a>
-      <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⤓ View Résumé</a>
+      <a href="https://github.com/Magela84/terraform-azure-finance-landing-zone" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
+      <a href="cost-visibility-dashboard.html" class="btn btn-ghost">Cost dashboard →</a>
+      <a href="container-cicd.html" class="btn btn-ghost">Container CI/CD →</a>
+      <a href="index.html#projects" class="btn btn-ghost">← All projects</a>
     </div>
   </div>
 </section>
@@ -282,7 +544,7 @@
         <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
       </a>
     </div>
-    <p>Designed &amp; built by Magela Bobby Akinola · <span class="mono">Azure Cloud Engineer</span></p>
+    <p>Designed &amp; built by Magela Bobby Akinola · <span class="mono">Cloud Infrastructure Engineer</span></p>
     <p style="margin-top:6px;opacity:0.6;">© <span id="year"></span> · Deployed with intent.</p>
   </div>
 </footer>

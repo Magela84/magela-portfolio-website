@@ -4,24 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Azure Cost Visibility Dashboard — Magela Bobby Akinola</title>
-<meta name="description" content="Project detail: an Azure cost visibility dashboard built with React, Azure Functions, Managed Identity, Microsoft Entra ID, Azure RBAC, and the Azure Cost Management API." />
+<meta name="description" content="Case study: a full-stack Azure FinOps dashboard built with React, Node.js/Express on Azure App Service, managed identity, scoped RBAC, Key Vault, and Azure Cost Management APIs." />
 <meta name="theme-color" content="#003135" />
 
-<!-- Favicon: inline azure-blue cloud, no file needed -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23003135'/%3E%3Cpath d='M11 22h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 10.5 14 4 4 0 0 0 11 22z' fill='none' stroke='%230fa4af' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%230fa4af'/%3E%3C/svg%3E" />
 
-<!-- Open Graph / social share -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Azure Cost Visibility Dashboard — Magela Bobby Akinola" />
-<meta property="og:description" content="Turning Azure cost data into actionable cloud insights." />
-<meta property="og:image" content="images/cost-overview.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:description" content="A full-stack FinOps dashboard on Azure App Service with managed identity, scoped RBAC, and Azure Cost Management APIs." />
+<meta property="og:image" content="https://magela84.github.io/magela-portfolio-website/images/cost-overview.png" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1200" />
 
-<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Azure Cost Visibility Dashboard — Magela Bobby Akinola" />
-<meta name="twitter:description" content="Turning Azure cost data into actionable cloud insights." />
+<meta name="twitter:description" content="A full-stack FinOps dashboard on Azure App Service with managed identity, scoped RBAC, and Azure Cost Management APIs." />
 <meta name="twitter:image" content="images/cost-overview.png" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -51,52 +48,68 @@
 <!-- ============ PAGE HEADER ============ -->
 <section class="hero" id="top" style="padding: 90px 0 56px;">
   <div class="wrap">
-    <span class="eyebrow reveal">// project detail · 02</span>
+    <span class="eyebrow reveal">// case study · 02</span>
     <h1 class="reveal">Azure Cost <span class="grad">Visibility Dashboard</span></h1>
-    <p class="hero-role reveal">Turning Azure Cost Data Into Actionable Cloud Insights</p>
+    <p class="hero-role reveal">React + Node.js/Express on Azure App Service</p>
     <p class="hero-intro reveal" style="margin-bottom: 0;">
-      A centralized application for <strong>Azure cost visibility and optimization</strong> —
-      with secure, identity-based access to Azure cost data.
+      A full-stack FinOps application that turns Azure cost and utilization data into a single,
+      secure view for cost visibility, forecasting, and waste reduction.
     </p>
   </div>
 </section>
 
-<!-- ============ PROJECT OVERVIEW ============ -->
+<!-- ============ OVERVIEW ============ -->
 <section id="overview">
   <div class="wrap">
     <span class="eyebrow reveal">// project overview</span>
-    <h2 class="section-title reveal">Project Overview</h2>
+    <h2 class="section-title reveal">The problem and the objective</h2>
 
     <div class="detail-grid">
       <div class="reveal">
-        <h4>Industry Relevance</h4>
+        <h4>Business problem</h4>
         <p>
-          Designed for <strong>finance, healthcare, insurance, and e-commerce</strong>, this
-          enterprise-ready dashboard delivers <strong>real-time Azure cost visibility</strong>,
-          <strong>AI-powered spend optimization</strong>, and <strong>automated resource
-          intelligence</strong> — helping organizations improve governance, reduce cloud waste,
-          and maintain compliance.
+          Azure spend is spread across subscriptions, services, and resource types. Without a
+          shared view, stakeholders cannot easily answer basic questions: what are we spending,
+          where is it going, what will next month cost, and which resources are generating cost
+          without doing useful work?
         </p>
-        <h4>Business Problem</h4>
+        <h4>Objective</h4>
         <p>
-          The business was facing increasing Azure costs because stakeholders lacked centralized
-          visibility into Azure spend.
+          Build a <strong>centralized cost visibility application</strong> that reads Azure cost
+          and utilization data through secure, identity-based access, presents it clearly, and
+          supports cost-optimization decisions — without giving the application broad or
+          destructive permissions by default.
         </p>
         <h4>Solution</h4>
         <p>
-          I built an <strong>Azure Cost Automation Dashboard</strong> that gives stakeholders
-          visibility into Azure spend, spots idle or underutilized resources, and supports cost
-          optimization decisions.
+          A React single-page dashboard talks to a Node.js/Express API hosted on a Linux Azure
+          App Service. The API uses a <strong>system-assigned managed identity</strong> and scoped
+          Azure RBAC roles to query Azure Cost Management, Consumption, and Monitor data. Cost
+          overview, service breakdown, forecasting, budget tracking, idle-resource detection, VM
+          right-sizing, and VM scaling are exposed as separate API routes. Key Vault holds optional
+          secrets; Terraform provisions the hosting stack.
         </p>
+        <div class="status-row">
+          <span class="status-chip">Code verified in repository</span>
+          <span class="status-chip">Read-only by default</span>
+          <span class="status-chip">AI analyst optional</span>
+          <span class="status-chip">Destructive actions opt-in</span>
+        </div>
       </div>
+
       <div class="focus-card reveal">
         <h3>Project at a glance</h3>
         <ul class="spec-list">
-          <li><span class="k">Type</span><span class="v">Cost visibility app</span></li>
-          <li><span class="k">Frontend</span><span class="v">React</span></li>
-          <li><span class="k">Backend</span><span class="v">Azure Functions</span></li>
-          <li><span class="k">Identity</span><span class="v">Entra ID · Managed Identity</span></li>
-          <li><span class="k">Access</span><span class="v">Azure RBAC</span></li>
+          <li><span class="k">Type</span><span class="v">Full-stack FinOps app</span></li>
+          <li><span class="k">Frontend</span><span class="v">React 18 · Vite · Recharts</span></li>
+          <li><span class="k">Backend</span><span class="v">Node.js · Express</span></li>
+          <li><span class="k">Hosting</span><span class="v">Linux App Service · B1</span></li>
+          <li><span class="k">Registry</span><span class="v">Azure Container Registry</span></li>
+          <li><span class="k">Identity</span><span class="v">System-assigned managed identity</span></li>
+          <li><span class="k">Secrets</span><span class="v">Azure Key Vault · RBAC</span></li>
+          <li><span class="k">Azure data</span><span class="v">Cost Mgmt · Consumption · Monitor</span></li>
+          <li><span class="k">IaC</span><span class="v">Terraform · azurerm ~&gt; 4.0</span></li>
+          <li><span class="k">CI</span><span class="v">GitHub Actions</span></li>
         </ul>
         <div class="detail-links">
           <a href="https://github.com/Magela84/azure-cost-dashboard" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
@@ -107,279 +120,437 @@
   </div>
 </section>
 
+<!-- ============ ARCHITECTURE ============ -->
+<section id="architecture">
+  <div class="wrap">
+    <span class="eyebrow reveal">// architecture</span>
+    <h2 class="section-title reveal">Architecture</h2>
+    <p class="case-section-lead reveal">
+      One origin serves the compiled React app and the API. The browser authenticates through
+      Microsoft Entra ID (OIDC) when configured, or HTTP Basic Auth as a fallback. The API then
+      uses its managed identity to acquire Azure tokens — no client secret for Azure resource
+      access is stored in the application.
+    </p>
+
+    <figure class="arch-figure reveal">
+      <img src="images/architecture-cost-dashboard.svg" alt="Architecture diagram showing a React dashboard and Express API on Azure App Service using a system-assigned managed identity to query Azure Cost Management, Consumption budgets, and Azure Monitor metrics, with Key Vault, ACR, Terraform, and read-only RBAC roles." loading="lazy" />
+      <figcaption>
+        <strong>Figure 1 — Verified architecture.</strong> Based on the Express server, Terraform
+        configuration, and role assignments in the public repository. This diagram replaces the
+        older Function App diagram. The application is an App Service container, not an Azure
+        Function.
+      </figcaption>
+    </figure>
+
+    <div class="pipeline pipeline--flow reveal" style="max-width: 560px; margin: 8px auto 0;">
+      <span class="node"><b>React dashboard</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Express API (same origin)</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>DefaultAzureCredential → managed identity</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Microsoft Entra ID access token</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>Azure Resource Manager APIs</b></span>
+      <span class="arrow">↓</span>
+      <span class="node"><b>RBAC check → cost, budget, metric data</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow reveal">// capabilities</span>
+    <h2 class="section-title reveal">What the application does</h2>
+    <p class="case-section-lead reveal">
+      Every capability below is backed by an API route and a service module in the repository.
+    </p>
+
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <span class="ic">💵</span>
+        <h3>Cost overview</h3>
+        <p>Daily and period cost totals with a selectable date range, returned by the Cost Management query service.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">📊</span>
+        <h3>Cost by service</h3>
+        <p>Spend grouped by Azure service so the largest cost drivers are visible at a glance.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">📈</span>
+        <h3>Forecasting</h3>
+        <p>Projects month-end spend from the month-to-date daily series using a linear regression trend rather than a flat average.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🔔</span>
+        <h3>Budget alerts</h3>
+        <p>Reads subscription budgets and notification thresholds from the Consumption API and shows current spend against each budget.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🔎</span>
+        <h3>Idle Resource Hunter</h3>
+        <p>Finds unattached disks, unassociated public IPs, stale snapshots, deallocated VM disks, and running VMs below 5% average CPU over 14 days.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">⚖️</span>
+        <h3>Right-sizing</h3>
+        <p>Compares 14-day CPU and memory utilization with available VM sizes to recommend downsize or upsize options.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🔄</span>
+        <h3>VM scaling</h3>
+        <p>Lists available sizes and resizes a VM through an explicit, confirmation-required API operation with an audit trail.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🤖</span>
+        <h3>AI Cost Analyst <span style="font-weight:400;color:var(--text-faint);">(optional)</span></h3>
+        <p>Answers natural-language questions about the dashboard’s cost data through the Anthropic SDK when an API key is configured.</p>
+      </div>
+    </div>
+
+    <div class="case-note reveal">
+      <p>
+        <strong>Safety posture:</strong> the dashboard is read-only by default. The destroy and
+        resize endpoints are disabled unless Terraform is explicitly deployed with
+        <code>enable_destructive_actions = true</code>, which grants a custom role scoped to a
+        single resource group. When OIDC is enabled, those endpoints also require the
+        <code>Operator</code> role.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SCREENSHOTS ============ -->
 <section id="screenshots">
   <div class="wrap">
     <span class="eyebrow reveal">// dashboard screenshots</span>
-    <h2 class="section-title reveal">Dashboard Views</h2>
-    <p class="section-lead reveal">Key features of the Azure Cost Visibility Dashboard in action.</p>
+    <h2 class="section-title reveal">Dashboard views</h2>
 
     <div class="screenshot-grid">
       <div class="screenshot-card reveal">
         <div class="screenshot-img">
-          <img src="images/cost-overview.png" alt="Cost Overview dashboard showing Azure spending breakdown" loading="lazy" />
+          <img src="images/cost-overview.png" alt="Cost overview dashboard showing Azure spending totals and trends" loading="lazy" />
         </div>
-        <h4>Cost Overview</h4>
-        <p>High-level view of Azure spending across subscriptions and services.</p>
+        <h4>Cost overview</h4>
+        <p>Spend totals and daily trend for the selected date range.</p>
       </div>
       <div class="screenshot-card reveal">
         <div class="screenshot-img">
-          <img src="images/budget-alerts.png" alt="Budget Alerts configuration and notifications" loading="lazy" />
+          <img src="images/budget-alerts.png" alt="Budget alerts view showing budget thresholds and current spend" loading="lazy" />
         </div>
-        <h4>Budget Alerts</h4>
-        <p>Proactive notifications when spending approaches or exceeds budget thresholds.</p>
+        <h4>Budget alerts</h4>
+        <p>Subscription budgets, current spend, and threshold notifications.</p>
       </div>
       <div class="screenshot-card reveal">
         <div class="screenshot-img">
-          <img src="images/forecasting.png" alt="Cost Forecasting predictions and trends" loading="lazy" />
+          <img src="images/forecasting.png" alt="Cost forecasting view projecting month-end Azure spend" loading="lazy" />
         </div>
         <h4>Forecasting</h4>
-        <p>Predictive cost analysis to anticipate future Azure spending.</p>
+        <p>Month-end projection based on the observed daily spend trend.</p>
       </div>
       <div class="screenshot-card reveal">
         <div class="screenshot-img">
-          <img src="images/idle-resource-hunter.png" alt="Idle Resource Hunter identifying unused resources" loading="lazy" />
+          <img src="images/idle-resource-hunter.png" alt="Idle Resource Hunter listing unused Azure resources and estimated monthly cost" loading="lazy" />
         </div>
         <h4>Idle Resource Hunter</h4>
-        <p>Identifies underutilized resources to optimize costs and reduce waste.</p>
+        <p>Unused resources ranked by estimated monthly cost, so waste can be reviewed before any cleanup action.</p>
         <p style="margin-top:8px; color: inherit; opacity:0.85;">
-          It can also <strong>permanently delete the waste it finds</strong>. Select resources,
-          click <strong>Destroy selected</strong>, and confirm — each finding is deleted one by
-          one and the results (plus the audit trail) are shown.
+          Deletion is a separate, opt-in capability. It is disabled in the default Terraform
+          deployment and requires explicit permission plus confirmation for each resource.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FEATURES IN DEPTH ============ -->
-<section id="features">
+<!-- ============ TECHNOLOGY DECISIONS ============ -->
+<section id="decisions">
   <div class="wrap">
-    <span class="eyebrow reveal">// features in depth</span>
-    <h2 class="section-title reveal">Features in Depth</h2>
+    <span class="eyebrow reveal">// technology decisions</span>
+    <h2 class="section-title reveal">Why these services</h2>
+    <p class="case-section-lead reveal">
+      The stack is deliberately small. Each service addresses a requirement that the application
+      actually has, and all of them appear in the repository.
+    </p>
+
+    <div class="build-grid">
+      <div class="why-service reveal">
+        <h3><span>Application hosting</span>Azure App Service</h3>
+        <p>A Linux Web App runs the Express API and serves the compiled React app from the same origin. A single-origin deployment keeps authentication and API calls simple and avoids managing a Kubernetes cluster for one container.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Identity</span>Managed identity + Entra ID</h3>
+        <p>The App Service identity authenticates to Azure through <code>DefaultAzureCredential</code>, so no Azure client secret is stored for resource access. Entra ID/OIDC adds user sign-in when configured.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Secrets</span>Azure Key Vault</h3>
+        <p>Optional secrets — Anthropic API key, Basic Auth password, and OIDC secrets — live in Key Vault and are referenced by App Service at runtime. Key Vault uses Azure RBAC and 90-day soft delete.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Container image</span>Azure Container Registry</h3>
+        <p>ACR stores the application image. The Web App pulls it with its managed identity, and ACR admin credentials and anonymous pull are disabled.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Least privilege</span>Azure RBAC</h3>
+        <p>The identity receives <code>AcrPull</code>, <code>Key Vault Secrets User</code>, <code>Cost Management Reader</code>, <code>Reader</code>, and <code>Monitoring Reader</code> — read-only roles for the dashboard’s default behavior.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Cost data</span>Cost Management + Consumption APIs</h3>
+        <p>Cost Management supplies spend queries; the Consumption API supplies budgets and current spend. They are separate APIs, and the code uses each for its correct purpose.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Utilization</span>Azure Monitor metrics</h3>
+        <p>Fourteen-day CPU and memory metrics drive right-sizing and idle-VM detection. The <code>Monitoring Reader</code> role grants exactly the metric access those features need.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Infrastructure</span>Terraform</h3>
+        <p>Terraform defines the resource group, ACR, Key Vault, App Service plan, Linux Web App, managed identity, and role assignments, making the hosting stack repeatable and reviewable.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Delivery</span>GitHub Actions</h3>
+        <p>CI runs backend tests and dependency audits plus a frontend production build. A separate workflow builds and pushes the backend container image to ACR using Azure OIDC.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPLEMENTATION ============ -->
+<section id="implementation">
+  <div class="wrap">
+    <span class="eyebrow reveal">// implementation</span>
+    <h2 class="section-title reveal">How it is built and deployed</h2>
 
     <div class="detail-grid">
       <div class="reveal">
-        <h4>Scaling VMs Up / Down</h4>
+        <h4>Application structure</h4>
         <p>
-          The <strong>VM Scaling</strong> section lists every VM with its current size and the
-          sizes Azure reports as available for that VM. Pick a target size, click
-          <strong>Scale</strong>, and confirm.
+          The backend separates HTTP routing from Azure access. <code>routes/</code> defines the
+          API surface while <code>services/</code> contains the Cost Management, budget,
+          monitoring, forecast, idle-resource, right-sizing, scaling, destroy, and AI analyst
+          logic. <code>mocks/</code> provides demo data so the dashboard can run with
+          <code>MOCK_DATA=true</code> without Azure credentials.
         </p>
-        <h4>Behavior &amp; safety</h4>
-        <ul class="spec-list">
-          <li><span class="k">In-place resize</span><span class="v">No downtime unless Azure rejects the target, then it falls back to deallocate → resize → start</span></li>
-          <li><span class="k">Confirmation</span><span class="v">All resize requests include confirm: true</span></li>
-          <li><span class="k">Audit trail</span><span class="v">Every resize is logged to an audit endpoint</span></li>
-          <li><span class="k">RBAC</span><span class="v">Service principal needs write rights on VMs</span></li>
-          <li><span class="k">Mock mode</span><span class="v">Run with MOCK_DATA=true to demo without Azure credentials</span></li>
-        </ul>
+        <h4>Automated checks</h4>
+        <p>
+          The repository includes Node test files for forecast, idle-resource, right-sizing,
+          scaling, destroy, and OIDC authentication behavior. CI installs dependencies, runs
+          <code>npm audit --omit=dev --audit-level=high</code>, runs the backend tests, audits the
+          frontend dependencies, and builds the frontend.
+        </p>
+        <h4>Deployment path</h4>
+        <div class="pipeline" style="margin-bottom:18px;">
+          <span class="node"><b>terraform apply</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>build + push image</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>App Service pull</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>restart / verify</b></span>
+        </div>
+        <p style="margin-bottom:0;">
+          Terraform creates the hosting resources and role assignments. The image is built from
+          the repository Dockerfile and pushed to the created ACR, then the Web App is restarted
+          so it pulls the new image. The container workflow uses <code>azure/login@v2</code> with
+          OIDC, builds the backend image, and pushes it to ACR.
+        </p>
       </div>
-      <div class="reveal">
-        <h4>Right-Sizing Recommendations</h4>
-        <p>
-          Uses VM utilization (CPU + memory over 14 days) to flag over- and under-provisioned VMs:
-        </p>
-        <ul class="spec-list">
-          <li><span class="k">▼ downsize</span><span class="v">Saves money when utilization is below capacity</span></li>
-          <li><span class="k">▲ upsize</span><span class="v">Flags risk when utilization exceeds 85%</span></li>
-          <li><span class="k">Target band</span><span class="v">~35–80% CPU, ~50% memory</span></li>
-          <li><span class="k">Apply directly</span><span class="v">Reuses the VM Scaling resize flow</span></li>
-          <li><span class="k">Costs</span><span class="v">PAYG list prices (guidance, not billing)</span></li>
-        </ul>
-        <p>
-          In mock mode (<code>MOCK_DATA=true</code>) utilization comes from simulated values, so the
-          feature is fully demoable without Azure credentials.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ TECHNOLOGY STACK ============ -->
-<section id="stack">
-  <div class="wrap">
-    <span class="eyebrow reveal">// technology stack</span>
-    <h2 class="section-title reveal">Technology Stack</h2>
-
-    <div class="skills-grid">
-      <div class="skill-cat reveal">
-        <div class="head"><span class="ic">🖼️</span><h3>Frontend</h3></div>
-        <div class="skill-tags">
-          <span>React</span>
-        </div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="head"><span class="ic">⚙️</span><h3>Backend</h3></div>
-        <div class="skill-tags">
-          <span>Azure Functions App</span>
-          <span>Serverless computing</span>
-        </div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="head"><span class="ic">🔐</span><h3>Identity &amp; Access</h3></div>
-        <div class="skill-tags">
-          <span>Microsoft Entra ID</span>
-          <span>Managed Identity</span>
-          <span>Azure RBAC</span>
-        </div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="head"><span class="ic">☁️</span><h3>Azure</h3></div>
-        <div class="skill-tags">
-          <span>Azure Cost Management API</span>
-          <span>Cost Optimization</span>
-          <span>Authentication &amp; Authorization</span>
+      <div class="focus-card reveal">
+        <h3>Deployment status</h3>
+        <ul class="spec-list">
+          <li><span class="k">Hosting</span><span class="v">Linux App Service · B1</span></li>
+          <li><span class="k">Runtime</span><span class="v">Container · port 3001</span></li>
+          <li><span class="k">Image pull</span><span class="v">Managed identity</span></li>
+          <li><span class="k">Secrets</span><span class="v">Key Vault references</span></li>
+          <li><span class="k">Terraform state</span><span class="v">Local · remote backend not configured</span></li>
+          <li><span class="k">Apply</span><span class="v">Operator-run</span></li>
+          <li><span class="k">CI</span><span class="v">Tests · audits · build</span></li>
+        </ul>
+        <div class="case-note" style="margin-bottom:0;">
+          <p>
+            <strong>Naming note:</strong> the repository contains a workflow named
+            <code>aks-deploy.yml</code>, but it only builds and pushes the backend image to ACR.
+            It does not deploy to AKS. The application runtime is App Service.
+          </p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ SECURITY ARCHITECTURE ============ -->
+<!-- ============ SECURITY ============ -->
 <section id="security">
   <div class="wrap">
-    <span class="eyebrow reveal">// security architecture</span>
-    <h2 class="section-title reveal">Security Architecture</h2>
-    <p class="section-lead reveal">
-      <strong>Managed Identity</strong> removes stored secrets. <strong>Entra ID</strong>
-      authenticates and issues a token, and <strong>RBAC</strong> enforces least-privilege
-      read-only access.
+    <span class="eyebrow reveal">// security</span>
+    <h2 class="section-title reveal">Security decisions</h2>
+    <p class="case-section-lead reveal">
+      The application can read cost data and, when explicitly enabled, change Azure resources.
+      The security model is therefore built around least privilege, authentication, and auditability.
     </p>
 
     <div class="build-grid">
       <div class="build-card reveal">
         <span class="ic">🔑</span>
-        <h3>Passwordless authentication</h3>
-        <p>No embedded secrets or connection strings in code.</p>
-      </div>
-      <div class="build-card reveal">
-        <span class="ic">🔐</span>
-        <h3>Least privilege</h3>
-        <p>Permissions scoped to exactly what each service needs.</p>
+        <h3>No stored Azure credentials</h3>
+        <p>The App Service system-assigned managed identity authenticates through <code>DefaultAzureCredential</code>; no Azure client secret is needed for cost or metric queries.</p>
       </div>
       <div class="build-card reveal">
         <span class="ic">🛡️</span>
-        <h3>Reduced credential exposure</h3>
-        <p>Less reliance on long-lived, shareable credentials.</p>
+        <h3>Read-only default roles</h3>
+        <p>Cost Management Reader, Reader, and Monitoring Reader cover the default feature set. Destructive permissions are not granted unless explicitly requested.</p>
       </div>
       <div class="build-card reveal">
-        <span class="ic">☁️</span>
-        <h3>Azure-native security</h3>
-        <p>Identity flows managed by the platform itself.</p>
+        <span class="ic">🚪</span>
+        <h3>Authentication is required in production</h3>
+        <p>With real Azure data, the server refuses to start without Entra ID/OIDC or Basic Auth configured. Mock mode remains available for demos.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">👤</span>
+        <h3>Operator role for destructive actions</h3>
+        <p>When OIDC is enabled, destroy and resize require the <code>Operator</code> role. Those endpoints also have a tighter rate limit.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🧱</span>
+        <h3>Web hardening</h3>
+        <p>Helmet security headers, an explicit CORS allowlist, a CSRF origin check for state-changing requests, request body limits, and per-IP rate limiting are implemented in the Express server.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🔐</span>
+        <h3>Platform hardening</h3>
+        <p>App Service enforces HTTPS and disables FTPS. ACR admin and anonymous pull are disabled. Key Vault uses RBAC authorization and soft delete.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">📝</span>
+        <h3>Audit trail</h3>
+        <p>Destroy and resize actions are recorded by the audit logger. An optional webhook can forward entries to a durable sink so the trail survives container restarts.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🔁</span>
+        <h3>CI authentication</h3>
+        <p>The container image workflow authenticates with GitHub OIDC, which avoids a stored Azure client secret. The pipeline builds and pushes the App Service image; it does not deploy to AKS.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ APPLICATION FLOW ============ -->
-<section id="flow">
-  <div class="wrap approach-wrap">
-    <span class="eyebrow reveal">// application flow</span>
-    <h2 class="section-title reveal">Application Flow</h2>
-    <div class="pipeline pipeline--flow reveal" style="max-width: 520px; margin: 0 auto;">
-      <span class="node"><b>React Dashboard</b></span>
-      <span class="arrow">↓</span>
-      <span class="node"><b>Function App (Managed Identity)</b></span>
-      <span class="arrow">↓</span>
-      <span class="node"><b>Entra ID → Access Token</b></span>
-      <span class="arrow">↓</span>
-      <span class="node"><b>Azure Cost Management API</b></span>
-      <span class="arrow">↓</span>
-      <span class="node"><b>RBAC check → Cost Data</b></span>
-      <span class="arrow">↓</span>
-      <span class="node"><b>Format &amp; return to dashboard</b></span>
-    </div>
+<!-- ============ MONITORING ============ -->
+<section id="monitoring">
+  <div class="wrap">
+    <span class="eyebrow reveal">// monitoring &amp; operations</span>
+    <h2 class="section-title reveal">Monitoring and operations</h2>
 
-    <div class="reveal" style="margin-top:32px; text-align:center;">
-      <img src="images/architecture-diagram.png" alt="Architecture diagram of the Azure Cost Visibility Dashboard" style="max-width:100%; border-radius:14px; box-shadow: var(--shadow, 0 10px 30px rgba(0,0,0,.25));" loading="lazy" />
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>Health and audit endpoints</h4>
+        <p>
+          <code>GET /api/health</code> provides a lightweight health check for probes. The audit
+          endpoints expose the recent destroy and resize history, and <code>AUDIT_WEBHOOK_URL</code>
+          can forward each audit entry to an external log sink.
+        </p>
+        <h4>Operational data</h4>
+        <p style="margin-bottom:0;">
+          Budget status comes from the Consumption API, while right-sizing and idle-VM detection
+          depend on Azure Monitor metrics. Forecast logic is a pure function over the daily cost
+          series, so it behaves the same in mock and live modes and is straightforward to test.
+        </p>
+      </div>
+
+      <div class="focus-card reveal">
+        <h3>What is not in place</h3>
+        <div class="skill-tags">
+          <span>Application Insights</span>
+          <span>Log Analytics workspace in Terraform</span>
+          <span>Alert rules</span>
+          <span>Dashboards</span>
+          <span>Automated Terraform apply</span>
+          <span>Remote Terraform state</span>
+        </div>
+        <div class="case-note accent" style="margin-bottom:0;">
+          <p>
+            <strong>Honest scope:</strong> the repository does not define application monitoring,
+            alerts, or a remote Terraform backend. Those are the next operational improvements,
+            not completed features.
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ BUSINESS VALUE ============ -->
-<section id="value">
+<!-- ============ VERIFIED RESULTS ============ -->
+<section id="results">
   <div class="wrap">
-    <span class="eyebrow reveal">// business value</span>
-    <h2 class="section-title reveal">Business Value</h2>
-    <p class="section-lead reveal">The solution provides a foundation for:</p>
+    <span class="eyebrow reveal">// verified results</span>
+    <h2 class="section-title reveal">What the repository proves</h2>
+    <p class="case-section-lead reveal">
+      These are implementation outcomes that can be checked in the code. No savings percentage,
+      production uptime, or customer result is claimed.
+    </p>
+
     <div class="build-grid">
       <div class="build-card reveal">
-        <span class="ic">👀</span>
-        <h3>Cloud spending visibility</h3>
-        <p>Understand where cloud budget is going across the organization.</p>
+        <span class="ic">✅</span>
+        <h3>Full-stack application</h3>
+        <p>React frontend, Express API, shared API layer, and a single-origin production serving path.</p>
       </div>
       <div class="build-card reveal">
-        <span class="ic">📊</span>
-        <h3>Cost analysis</h3>
-        <p>Break down spend by service, resource, and team.</p>
+        <span class="ic">✅</span>
+        <h3>Real Azure integrations</h3>
+        <p>Cost Management queries, Consumption budgets, Azure Monitor metrics, Compute and Network resource discovery.</p>
       </div>
       <div class="build-card reveal">
-        <span class="ic">🎯</span>
-        <h3>Budget awareness</h3>
-        <p>Keep spending aligned with budget expectations.</p>
+        <span class="ic">✅</span>
+        <h3>Identity-first access</h3>
+        <p>System-assigned managed identity and five scoped Azure role assignments defined in Terraform.</p>
       </div>
       <div class="build-card reveal">
-        <span class="ic">💡</span>
-        <h3>Optimization decisions</h3>
-        <p>Make informed choices about where to reduce cost.</p>
+        <span class="ic">✅</span>
+        <h3>Tested logic</h3>
+        <p>Node tests for forecasting, idle detection, right-sizing, scaling, destroy behavior, and OIDC auth.</p>
       </div>
       <div class="build-card reveal">
-        <span class="ic">📈</span>
-        <h3>Executive reporting</h3>
-        <p>Communicate cloud spend clearly to leadership.</p>
+        <span class="ic">✅</span>
+        <h3>Safe-by-default design</h3>
+        <p>Read-only roles, opt-in destructive permissions, Operator gating, rate limits, and audit logging.</p>
       </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Repeatable hosting</h3>
+        <p>Terraform provisions ACR, Key Vault, App Service plan, Linux Web App, identity, and role assignments.</p>
+      </div>
+    </div>
+
+    <div class="case-note reveal">
+      <p>
+        <strong>Evidence boundary:</strong> this case study is based on repository source files.
+        Cost estimates shown by the idle and right-sizing features are list-price guidance, not a
+        billing source of truth. No Terraform plan/apply output or production telemetry is
+        included in the repository.
+      </p>
     </div>
   </div>
 </section>
 
-<!-- ============ FUTURE IMPROVEMENTS ============ -->
+<!-- ============ NEXT STEPS ============ -->
 <section id="improvements">
   <div class="wrap">
-    <span class="eyebrow reveal">// future improvements</span>
-    <h2 class="section-title reveal">Future Improvements</h2>
-    <p class="section-lead reveal">I would extend the application with:</p>
+    <span class="eyebrow reveal">// next steps</span>
+    <h2 class="section-title reveal">Next engineering steps</h2>
+    <p class="case-section-lead reveal">The remaining work focuses on operational maturity and team readiness.</p>
     <div class="focus-card reveal">
       <div class="skill-tags">
-        <span>Database for historical trends</span>
-        <span>Email reports</span>
-        <span>Spending anomaly detection</span>
-        <span>Automated alerts</span>
+        <span>Azure Storage remote Terraform state</span>
+        <span>Terraform plan/apply pipeline</span>
+        <span>Application Insights + Log Analytics</span>
+        <span>Alert rules and dashboards</span>
+        <span>Historical cost database</span>
         <span>Multi-subscription reporting</span>
-        <span>Resource-level recommendations</span>
+        <span>Scheduled email reports</span>
+        <span>Anomaly detection</span>
         <span>Power BI integration</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PREREQUISITES ============ -->
-<section id="prereqs">
-  <div class="wrap">
-    <span class="eyebrow reveal">// prerequisites</span>
-    <h2 class="section-title reveal">Prerequisites</h2>
-    <div class="approach-card reveal">
-      <p style="margin-bottom:0;">
-        Azure subscription, Azure Functions App, Entra ID tenant, access to the Azure Cost
-        Management API, and appropriate RBAC permissions like <strong>Cost Management Reader</strong>.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHAT I LEARNED ============ -->
-<section id="learnings">
-  <div class="wrap approach-wrap">
-    <span class="eyebrow reveal">// what I learned</span>
-    <h2 class="section-title reveal">What I Learned</h2>
-    <div class="approach-card reveal">
-      <p>
-        The project helped connect application development with cloud engineering. A cloud application
-        needs more than code — it also requires:
-      </p>
-      <p style="margin-top:18px; margin-bottom:0;">
-        <strong>Identity + Security + APIs + Containers + Monitoring + Cost Awareness</strong>
-      </p>
     </div>
   </div>
 </section>
@@ -388,11 +559,12 @@
 <section id="next">
   <div class="wrap approach-wrap">
     <span class="eyebrow reveal">// next</span>
-    <h2 class="section-title reveal">Want to see more?</h2>
+    <h2 class="section-title reveal">See the code or the other case studies</h2>
     <div class="reveal" style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
-      <a href="index.html#projects" class="btn btn-primary">← Back to featured projects</a>
-      <a href="https://github.com/Magela84/azure-cost-dashboard" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Repository →</a>
-      <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⤓ View Résumé</a>
+      <a href="https://github.com/Magela84/azure-cost-dashboard" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
+      <a href="finance-landing-zone.html" class="btn btn-ghost">Landing zone →</a>
+      <a href="container-cicd.html" class="btn btn-ghost">Container CI/CD →</a>
+      <a href="index.html#projects" class="btn btn-ghost">← All projects</a>
     </div>
   </div>
 </section>
@@ -411,54 +583,31 @@
         <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
       </a>
     </div>
-    <p>Designed &amp; built by Magela Bobby Akinola · <span class="mono">Azure Cloud Engineer</span></p>
+    <p>Designed &amp; built by Magela Bobby Akinola · <span class="mono">Cloud Infrastructure Engineer</span></p>
     <p style="margin-top:6px;opacity:0.6;">© <span id="year"></span> · Deployed with intent.</p>
   </div>
 </footer>
 
 <script>
-  // Mobile nav toggle
   const toggle = document.getElementById('navToggle');
   const links = document.getElementById('navLinks');
   toggle.addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => links.classList.remove('open'))
-  );
-
-  // Nav border on scroll
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  // Reveal-on-scroll
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i % 6) * 60 + 'ms';
-    io.observe(el);
-  });
-
-  // Theme toggle (persisted)
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
   const themeBtn = document.getElementById('themeBtn');
   const root = document.documentElement;
-  const setTheme = (t) => {
-    root.setAttribute('data-theme', t);
-    themeBtn.textContent = t === 'light' ? '☀️' : '🌙';
-    localStorage.setItem('theme', t);
-  };
+  const setTheme = (t) => { root.setAttribute('data-theme', t); themeBtn.textContent = t === 'light' ? '☀️' : '🌙'; localStorage.setItem('theme', t); };
   const saved = localStorage.getItem('theme');
   setTheme(saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-  themeBtn.addEventListener('click', () =>
-    setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light')
-  );
-
-  // Year
+  themeBtn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-
 </body>
 </html>

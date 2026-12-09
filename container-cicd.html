@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Secure Container CI/CD on Azure Container Apps — Magela Bobby Akinola</title>
+<meta name="description" content="Case study: a container delivery pipeline for a Python app using GitHub Actions, Docker, Azure Container Registry, Terraform, and Azure Container Apps with managed-identity image pulls." />
+<meta name="theme-color" content="#003135" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23003135'/%3E%3Cpath d='M11 22h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 10.5 14 4 4 0 0 0 11 22z' fill='none' stroke='%230fa4af' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%230fa4af'/%3E%3C/svg%3E" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Secure Container CI/CD on Azure Container Apps — Magela Bobby Akinola" />
+<meta property="og:description" content="A container delivery pipeline using GitHub Actions, Docker, ACR, Terraform, and Azure Container Apps." />
+<meta property="og:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Container+CI%2FCD+on+Azure" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Secure Container CI/CD on Azure Container Apps — Magela Bobby Akinola" />
+<meta name="twitter:description" content="A container delivery pipeline using GitHub Actions, Docker, ACR, Terraform, and Azure Container Apps." />
+<meta name="twitter:image" content="https://placehold.co/1200x630/003135/0fa4af/png?text=Container+CI%2FCD+on+Azure" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><span class="dot"></span>Magela Bobby Akinola</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#top">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#projects">Featured Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#certs">Certifications</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a href="index.html#contact" class="cta">Get in touch</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light/dark theme">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding: 90px 0 56px;">
+  <div class="wrap">
+    <span class="eyebrow reveal">// case study · 03</span>
+    <h1 class="reveal">Secure Container <span class="grad">CI/CD on Azure</span></h1>
+    <p class="hero-role reveal">GitHub Actions · Docker · ACR · Azure Container Apps · Terraform</p>
+    <p class="hero-intro reveal" style="margin-bottom: 0;">
+      A container delivery workflow that builds a Python application, packages it as a Docker
+      image, pushes versioned images to Azure Container Registry, and deploys to Azure Container
+      Apps across development and production.
+    </p>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <span class="eyebrow reveal">// project overview</span>
+    <h2 class="section-title reveal">The problem and the objective</h2>
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>Business problem</h4>
+        <p>
+          Manual application releases are slow and inconsistent. Without a repeatable pipeline,
+          teams risk shipping untested images, losing traceability between source code and
+          deployed containers, and making environment changes that cannot be audited.
+        </p>
+        <h4>Objective</h4>
+        <p>
+          Build a <strong>repeatable container delivery path</strong> from source commit to a
+          running Azure environment. The pipeline needed to test the app before packaging it,
+          produce traceable image tags, and deploy the same image through a development stage
+          before production.
+        </p>
+        <h4>Solution</h4>
+        <p>
+          I built a GitHub Actions workflow that runs Python health checks, builds a Docker image,
+          validates the container locally, pushes the image to Azure Container Registry with both
+          a commit SHA tag and <code>latest</code>, then deploys the SHA-tagged image to a
+          development Container App and, after an environment approval gate, to production.
+          Terraform defines the supporting Azure infrastructure.
+        </p>
+        <div class="status-row">
+          <span class="status-chip">Build/test workflow verified</span>
+          <span class="status-chip">SHA-tagged image deploy verified</span>
+          <span class="status-chip">Managed identity ACR pull verified</span>
+          <span class="status-chip planned">OIDC pipeline auth planned</span>
+          <span class="status-chip planned">Vulnerability scanning planned</span>
+        </div>
+      </div>
+      <div class="focus-card reveal">
+        <h3>Project at a glance</h3>
+        <ul class="spec-list">
+          <li><span class="k">Type</span><span class="v">Container CI/CD platform</span></li>
+          <li><span class="k">App</span><span class="v">Python Flask + Gunicorn</span></li>
+          <li><span class="k">CI/CD</span><span class="v">GitHub Actions</span></li>
+          <li><span class="k">Registry</span><span class="v">Azure Container Registry</span></li>
+          <li><span class="k">Runtime</span><span class="v">Azure Container Apps</span></li>
+          <li><span class="k">IaC</span><span class="v">Terraform (azurerm)</span></li>
+          <li><span class="k">Identity</span><span class="v">User-assigned managed identity</span></li>
+          <li><span class="k">Logging</span><span class="v">Log Analytics workspace</span></li>
+        </ul>
+        <div class="detail-links">
+          <a href="https://github.com/Magela84/containerized-cicd-saas-software" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">⤓ View Résumé</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <span class="eyebrow reveal">// architecture</span>
+    <h2 class="section-title reveal">Architecture</h2>
+    <p class="case-section-lead reveal">
+      The workflow separates build/test from delivery. The image is built once, tagged by commit
+      SHA, pushed to ACR, and then deployed to development before production. The Container App
+      pulls from ACR using a user-assigned managed identity with the <code>AcrPull</code> role.
+    </p>
+
+    <figure class="arch-figure reveal">
+      <img src="images/architecture-container-cicd.svg" alt="Architecture diagram showing a GitHub Actions pipeline building and testing a Docker image, pushing it to Azure Container Registry, and deploying to development and production Azure Container Apps with managed identity image pulls and Log Analytics." loading="lazy" />
+      <figcaption>
+        <strong>Figure 1 — Verified delivery flow.</strong> Based on <code>deploy.yml</code>,
+        <code>terraform/main.tf</code>, and the application Dockerfile. The diagram labels the
+        current pipeline’s service-principal Azure login and ACR admin setting honestly; OIDC,
+        disabled ACR admin, private endpoints, and image scanning are shown as planned hardening.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="wrap">
+    <span class="eyebrow reveal">// technology decisions</span>
+    <h2 class="section-title reveal">Why these services</h2>
+    <p class="case-section-lead reveal">The stack is intentionally small and maps directly to the code in the repository.</p>
+
+    <div class="build-grid">
+      <div class="why-service reveal">
+        <h3><span>CI/CD</span>GitHub Actions</h3>
+        <p>Workflow jobs provide a clear sequence — build/test, push, deploy dev, deploy prod — with a GitHub environment gate before production.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Packaging</span>Docker + Gunicorn</h3>
+        <p>A multi-stage Dockerfile installs Python dependencies in a builder stage and runs the Flask app under Gunicorn in a slim production image.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Registry</span>Azure Container Registry</h3>
+        <p>ACR stores the built image in Azure close to the runtime. The workflow tags every push with the commit SHA and also updates <code>latest</code>.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Runtime</span>Azure Container Apps</h3>
+        <p>Container Apps runs the container with HTTPS ingress, revision-based deployment, and environment variables for environment and project context. This project does not use AKS or App Service.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Identity</span>User-assigned managed identity</h3>
+        <p>Terraform assigns the identity to the Container App and grants it <code>AcrPull</code> on the registry, so the runtime can pull images without embedding registry credentials in app settings.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Infrastructure</span>Terraform</h3>
+        <p>Terraform defines the resource group, ACR, managed identity, role assignment, Log Analytics workspace, Container Apps environment, and Container App as one repeatable configuration.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Observability</span>Log Analytics</h3>
+        <p>The Container Apps environment is connected to a Log Analytics workspace for platform logs and operational visibility.</p>
+      </div>
+      <div class="why-service reveal">
+        <h3><span>Release control</span>SHA tags + approval</h3>
+        <p>Deploying the commit SHA makes the release traceable to source. The production job uses a GitHub <code>production</code> environment for an approval checkpoint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="implementation">
+  <div class="wrap">
+    <span class="eyebrow reveal">// implementation</span>
+    <h2 class="section-title reveal">How it is built and deployed</h2>
+
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>Application and image</h4>
+        <p>
+          The app is a small Flask service exposing <code>/</code>, <code>/health</code>, and
+          <code>/info</code>. The Dockerfile uses a multi-stage build: dependencies are installed
+          in a builder image, then copied into a slim Python runtime image that starts Gunicorn on
+          port 8080 and defines a container health check.
+        </p>
+        <h4>Pipeline flow</h4>
+        <div class="pipeline" style="margin-bottom:18px;">
+          <span class="node"><b>Test + build</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>Push to ACR</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>Deploy dev</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>Approval</b></span>
+          <span class="arrow">→</span>
+          <span class="node"><b>Deploy prod</b></span>
+        </div>
+        <p>
+          The build job installs dependencies, runs Python checks against the <code>/health</code>
+          and home routes, builds the image, and runs the container locally with a health check.
+          The push job logs into Azure and ACR, pushes SHA and <code>latest</code> tags, and the
+          deploy jobs update the target Container Apps with the SHA-tagged image.
+        </p>
+      </div>
+
+      <div class="focus-card reveal">
+        <h3>Deployment details</h3>
+        <ul class="spec-list">
+          <li><span class="k">Workflow</span><span class="v"><code>.github/workflows/deploy.yml</code></span></li>
+          <li><span class="k">Dev target</span><span class="v">ca-novabyte-dev / rg-novabyte-dev</span></li>
+          <li><span class="k">Prod target</span><span class="v">ca-novabyte-prod / rg-novabyte-prod</span></li>
+          <li><span class="k">Image tags</span><span class="v">commit SHA + latest</span></li>
+          <li><span class="k">Azure login</span><span class="v">Service principal JSON secret</span></li>
+          <li><span class="k">ACR pull</span><span class="v">Managed identity + AcrPull</span></li>
+        </ul>
+        <div class="case-note" style="margin-bottom:0;">
+          <p>
+            <strong>Current-state note:</strong> the workflow authenticates with
+            <code>azure/login@v1</code> using client-secret credentials, and Terraform currently
+            sets <code>admin_enabled = true</code> on ACR. The runtime pull path is
+            identity-based, but pipeline and registry hardening can go further.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <span class="eyebrow reveal">// security</span>
+    <h2 class="section-title reveal">Security decisions</h2>
+    <p class="case-section-lead reveal">
+      The repository shows a practical baseline. The case study separates controls that are
+      implemented now from hardening that is still planned.
+    </p>
+
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Managed identity for image pulls</h3>
+        <p>The Container App uses a user-assigned identity and AcrPull role assignment, avoiding registry passwords in the runtime configuration.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Traceable image versions</h3>
+        <p>Deployments use the commit SHA image tag, making it possible to trace a running revision back to a specific source commit.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Health-checked delivery</h3>
+        <p>The pipeline runs route checks and a container health check before pushing, and the image includes a Docker HEALTHCHECK.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Production approval gate</h3>
+        <p>The production job targets a GitHub <code>production</code> environment, adding a human approval checkpoint before the prod deployment.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🟠</span>
+        <h3>Planned: OIDC federation</h3>
+        <p>Replace the client-secret Azure login with GitHub OIDC federation to remove long-lived pipeline credentials.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">🟠</span>
+        <h3>Planned: registry hardening</h3>
+        <p>Disable ACR admin credentials, add image scanning/signing, and introduce private endpoints or network restrictions where appropriate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="monitoring">
+  <div class="wrap">
+    <span class="eyebrow reveal">// monitoring &amp; operations</span>
+    <h2 class="section-title reveal">Monitoring and operations</h2>
+    <div class="detail-grid">
+      <div class="reveal">
+        <h4>What is in place</h4>
+        <p>
+          Terraform provisions a Log Analytics workspace and connects the Container Apps
+          environment to it. The app exposes a <code>/health</code> endpoint used by the Docker
+          health check and pipeline smoke test. The workflow prints the deployed revision FQDN and
+          confirms the production image, actor, and commit SHA.
+        </p>
+        <h4>Operational value</h4>
+        <p style="margin-bottom:0;">
+          The combination gives a basic operational loop: build validation before push, a
+          traceable image reference, a known deployment target, and platform logs available in
+          Log Analytics for troubleshooting.
+        </p>
+      </div>
+      <div class="focus-card reveal">
+        <h3>Next operational steps</h3>
+        <div class="skill-tags">
+          <span>Container Apps alerts</span>
+          <span>Availability / health probes</span>
+          <span>Centralized dashboards</span>
+          <span>Deployment rollback playbook</span>
+          <span>Image vulnerability scanning</span>
+          <span>Policy and cost guardrails</span>
+        </div>
+        <div class="case-note accent" style="margin-bottom:0;">
+          <p><strong>Not yet implemented:</strong> alert rules, dashboards, SLOs, and automated rollback are not defined in the repository.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <span class="eyebrow reveal">// verified results</span>
+    <h2 class="section-title reveal">What the repository proves</h2>
+    <p class="case-section-lead reveal">
+      The repo demonstrates a working delivery pattern and infrastructure baseline. It does not
+      claim production traffic, uptime, or security certifications.
+    </p>
+
+    <div class="build-grid">
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Automated build and test</h3>
+        <p>GitHub Actions installs dependencies, runs Python route checks, builds the Docker image, and smoke-tests the container.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Versioned image delivery</h3>
+        <p>Images are pushed to ACR with commit SHA and <code>latest</code> tags, and deployments reference the SHA tag.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Environment promotion</h3>
+        <p>The workflow deploys to development first, then to production behind a GitHub environment approval gate.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Runtime identity-based pull</h3>
+        <p>Terraform wires a user-assigned managed identity to the Container App and grants AcrPull on the registry.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Infrastructure as code</h3>
+        <p>ACR, identity, Log Analytics, Container Apps environment, and Container App are defined in Terraform.</p>
+      </div>
+      <div class="build-card reveal">
+        <span class="ic">✅</span>
+        <h3>Honest scope</h3>
+        <p>The project is a Container Apps delivery workflow. It does not deploy to AKS or App Service, and it does not include Trivy/Defender scanning in the pipeline.</p>
+      </div>
+    </div>
+
+    <div class="case-note reveal">
+      <p>
+        <strong>Evidence boundary:</strong> this case study is based on repository source files
+        (workflow, Terraform, Dockerfile, and app code). It does not include live deployment logs,
+        vulnerability scan reports, or production metrics.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap approach-wrap">
+    <span class="eyebrow reveal">// next</span>
+    <h2 class="section-title reveal">See the code or the other case studies</h2>
+    <div class="reveal" style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+      <a href="https://github.com/Magela84/containerized-cicd-saas-software" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository →</a>
+      <a href="finance-landing-zone.html" class="btn btn-ghost">Landing zone →</a>
+      <a href="cost-visibility-dashboard.html" class="btn btn-ghost">Cost dashboard →</a>
+      <a href="index.html#projects" class="btn btn-ghost">← All projects</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-socials">
+      <a href="https://www.linkedin.com/in/magela-akinola/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+      </a>
+      <a href="https://github.com/Magela84" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="mailto:akinola04z1@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+    <p>Designed &amp; built by Magela Bobby Akinola · <span class="mono">Cloud Infrastructure Engineer</span></p>
+    <p style="margin-top:6px;opacity:0.6;">© <span id="year"></span> · Deployed with intent.</p>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
+  const themeBtn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  const setTheme = (t) => { root.setAttribute('data-theme', t); themeBtn.textContent = t === 'light' ? '☀️' : '🌙'; localStorage.setItem('theme', t); };
+  const saved = localStorage.getItem('theme');
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  themeBtn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

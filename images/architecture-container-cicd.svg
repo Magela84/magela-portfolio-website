@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="840" viewBox="0 0 1240 840" role="img" aria-labelledby="title desc">
+  <title id="title">Secure container CI/CD platform architecture</title>
+  <desc id="desc">A GitHub Actions pipeline builds and tests a Python Flask application in Docker, pushes SHA-tagged images to Azure Container Registry, deploys to a development Azure Container App, then promotes to production after a GitHub environment approval. Terraform provisions the resource group, registry, user-assigned managed identity with AcrPull, Log Analytics workspace, Container Apps environment and Container Apps.</desc>
+  <defs>
+    <style>
+      .t { font-family: "Segoe UI", Arial, sans-serif; fill: #e6f3f4; }
+      .d { font-family: "Segoe UI", Arial, sans-serif; fill: #9ec4c8; }
+      .f { font-family: "Segoe UI", Arial, sans-serif; fill: #6f9aa0; }
+      .m { font-family: Consolas, "Cascadia Code", monospace; fill: #afdde5; }
+      .mi { font-family: Consolas, "Cascadia Code", monospace; fill: #6f9aa0; }
+      .a { font-family: "Segoe UI", Arial, sans-serif; fill: #0fa4af; }
+      .w { font-family: "Segoe UI", Arial, sans-serif; fill: #d5825f; }
+      .g { font-family: "Segoe UI", Arial, sans-serif; fill: #35c99a; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0fa4af"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f9aa0"/>
+    </marker>
+    <marker id="arrow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d5825f"/>
+    </marker>
+    <symbol id="i-dev" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="3" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M5 21c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5" fill="none" stroke="#afdde5" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24">
+      <path d="M5 3.5h11.5A2.5 2.5 0 0 1 19 6v14.5H7.5A2.5 2.5 0 0 1 5 18V3.5Z" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M5 17.5h14M9 7h6M9 10.5h6" fill="none" stroke="#afdde5" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-actions" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="m10 8.5 6 3.5-6 3.5v-7Z" fill="#0fa4af"/>
+    </symbol>
+    <symbol id="i-docker" viewBox="0 0 24 24">
+      <path d="M3 10h18v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-4Z" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M6 10V7h3v3M10.5 10V7h3v3M15 10V7h3v3M7.5 6V3.5h3V6" fill="none" stroke="#afdde5" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-acr" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="8" height="8" rx="1.5" fill="none" stroke="#afdde5" stroke-width="1.5"/>
+      <rect x="13" y="8" width="8" height="8" rx="1.5" fill="none" stroke="#afdde5" stroke-width="1.5"/>
+      <path d="M7 8V5h10v3M7 16v3h10v-3" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-aca" viewBox="0 0 24 24">
+      <path d="m12 2.5 8.2 4.7v9.6L12 21.5l-8.2-4.7V7.2L12 2.5Z" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="m8.5 9 3.5 2 3.5-2M12 11v5M8.5 15l3.5-2 3.5 2" fill="none" stroke="#afdde5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <path d="M3 13h4l2.5-6 4 11 2.5-5h5" fill="none" stroke="#35c99a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-mi" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M3.5 20c0-3.4 2.5-5.8 5.5-5.8s5.5 2.4 5.5 5.8" fill="none" stroke="#afdde5" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="18" cy="15.5" r="2" fill="none" stroke="#35c99a" stroke-width="1.5"/>
+      <path d="M18 17.5v3M18 20h2" fill="none" stroke="#35c99a" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-tf" viewBox="0 0 24 24">
+      <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z" fill="none" stroke="#0fa4af" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 7v10M7.5 9.5v5M16.5 9.5v5" stroke="#0fa4af" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3.5Z" fill="none" stroke="#d5825f" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#d5825f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+
+  <rect width="1240" height="840" fill="#061c20"/>
+  <rect width="1240" height="96" fill="#08242a"/>
+  <text class="t" x="40" y="46" font-size="27" font-weight="700">Secure Container CI/CD Platform</text>
+  <text class="d" x="40" y="74" font-size="13.5">GitHub Actions → Azure Container Registry → Azure Container Apps · Terraform-provisioned runtime · verified against the repository</text>
+  <rect x="1006" y="32" width="198" height="34" rx="17" fill="#0d343b" stroke="#1b5a62"/>
+  <text class="m" x="1105" y="54" font-size="12" text-anchor="middle">CI/CD · Docker · ACA</text>
+
+  <!-- source and pipeline panel -->
+  <rect x="36" y="140" width="430" height="470" rx="16" fill="#0a2a30" stroke="#1b5a62"/>
+  <text class="mi" x="54" y="168" font-size="11" letter-spacing="1.5">SOURCE &amp; GITHUB ACTIONS</text>
+  <text class="f" x="54" y="188" font-size="10.5">Triggers: push to main · pull request · manual dispatch</text>
+
+  <rect x="54" y="202" width="160" height="68" rx="9" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-dev" x="68" y="216" width="24" height="24"/>
+  <text class="d" x="100" y="226" font-size="11.5">Developer</text>
+  <text class="f" x="100" y="244" font-size="10">git push / pull request</text>
+
+  <rect x="240" y="202" width="208" height="68" rx="9" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-repo" x="254" y="216" width="24" height="24"/>
+  <text class="d" x="286" y="226" font-size="11.5">GitHub repository</text>
+  <text class="f" x="286" y="244" font-size="10">app · Dockerfile · Terraform</text>
+  <path d="M214 236 H240" fill="none" stroke="#0fa4af" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="54" y="292" width="394" height="70" rx="9" fill="#0f3d44" stroke="#0fa4af"/>
+  <use href="#i-actions" x="68" y="306" width="26" height="26"/>
+  <text class="d" x="104" y="316" font-size="11.5">1 · Build and test</text>
+  <text class="f" x="104" y="334" font-size="9.8">Python 3.11 · health tests · multi-stage Docker build</text>
+  <text class="f" x="104" y="350" font-size="9.8">run container · curl /health · stop container</text>
+
+  <rect x="54" y="374" width="394" height="70" rx="9" fill="#0f3d44" stroke="#0fa4af"/>
+  <use href="#i-docker" x="68" y="388" width="26" height="26"/>
+  <text class="d" x="104" y="398" font-size="11.5">2 · Push image to ACR</text>
+  <text class="f" x="104" y="416" font-size="9.8">tag :&lt;commit-sha&gt; and :latest · docker push</text>
+  <text class="f" x="104" y="432" font-size="9.8">push runs on main only · PRs stop after build</text>
+
+  <rect x="54" y="456" width="394" height="70" rx="9" fill="#0f3d44" stroke="#0fa4af"/>
+  <use href="#i-aca" x="68" y="470" width="26" height="26"/>
+  <text class="d" x="104" y="480" font-size="11.5">3 · Deploy development</text>
+  <text class="f" x="104" y="498" font-size="9.8">az containerapp update · image :&lt;sha&gt;</text>
+  <text class="f" x="104" y="514" font-size="9.8">verify latest revision FQDN</text>
+
+  <rect x="54" y="538" width="394" height="56" rx="9" fill="#3a241c" stroke="#d5825f"/>
+  <use href="#i-shield" x="68" y="554" width="24" height="24"/>
+  <text class="d" x="102" y="560" font-size="11.5">4 · Deploy production</text>
+  <text class="w" x="102" y="578" font-size="9.8">GitHub environment approval · then containerapp update</text>
+
+  <path d="M251 270 V292" fill="none" stroke="#0fa4af" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M251 362 V374" fill="none" stroke="#0fa4af" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M251 444 V456" fill="none" stroke="#0fa4af" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M251 526 V538" fill="none" stroke="#0fa4af" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ACR -->
+  <rect x="500" y="300" width="230" height="150" rx="13" fill="#0d343b" stroke="#0fa4af"/>
+  <use href="#i-acr" x="516" y="318" width="30" height="30"/>
+  <text class="d" x="556" y="330" font-size="13">Azure Container Registry</text>
+  <text class="f" x="556" y="350" font-size="10">managed container registry</text>
+  <text class="m" x="516" y="382" font-size="10.5">novabyte-app:&lt;sha&gt;</text>
+  <text class="m" x="516" y="400" font-size="10.5">novabyte-app:latest</text>
+  <text class="f" x="516" y="424" font-size="10">Runtime pull uses managed identity.</text>
+  <path d="M448 409 H500" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="a" x="474" y="400" font-size="9.5" text-anchor="middle">push</text>
+
+  <!-- runtime panel -->
+  <rect x="770" y="140" width="430" height="470" rx="16" fill="#0a2a30" stroke="#1b5a62"/>
+  <text class="mi" x="788" y="168" font-size="11" letter-spacing="1.5">AZURE CONTAINER APPS RUNTIME</text>
+  <text class="f" x="788" y="188" font-size="10.5">External HTTPS ingress · scale to zero · 0–3 replicas</text>
+
+  <rect x="788" y="202" width="394" height="216" rx="11" fill="#0d343b" stroke="#1b5a62"/>
+  <text class="f" x="806" y="226" font-size="10.5">Container Apps environment · Log Analytics attached</text>
+  <rect x="806" y="240" width="358" height="68" rx="8" fill="#102f36" stroke="#2b747d"/>
+  <use href="#i-aca" x="820" y="254" width="26" height="26"/>
+  <text class="d" x="856" y="264" font-size="11.5">Container App · dev</text>
+  <text class="m" x="856" y="282" font-size="10">ca-novabyte-dev</text>
+  <text class="f" x="856" y="298" font-size="9.5">deployed automatically from main</text>
+  <rect x="806" y="322" width="358" height="68" rx="8" fill="#3a241c" stroke="#d5825f"/>
+  <use href="#i-aca" x="820" y="336" width="26" height="26"/>
+  <text class="d" x="856" y="346" font-size="11.5">Container App · prod</text>
+  <text class="m" x="856" y="364" font-size="10">ca-novabyte-prod</text>
+  <text class="f" x="856" y="380" font-size="9.5">deployed after environment approval</text>
+
+  <rect x="788" y="438" width="394" height="64" rx="9" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-monitor" x="802" y="456" width="26" height="26"/>
+  <text class="d" x="838" y="464" font-size="11.5">Log Analytics Workspace</text>
+  <text class="f" x="838" y="482" font-size="10">container console logs · 30-day retention</text>
+
+  <rect x="788" y="522" width="394" height="60" rx="9" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-mi" x="802" y="538" width="26" height="26"/>
+  <text class="d" x="838" y="546" font-size="11.5">User-assigned managed identity</text>
+  <text class="f" x="838" y="564" font-size="10">AcrPull on the registry · no registry password in the app</text>
+
+  <path d="M730 375 H770" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="a" x="750" y="366" font-size="9.5" text-anchor="middle">pull</text>
+  <path d="M985 418 V438" fill="none" stroke="#0fa4af" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M788 552 H615 V450" fill="none" stroke="#6f9aa0" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrow-dim)"/>
+  <text class="f" x="700" y="544" font-size="9.5">AcrPull</text>
+
+  <!-- Terraform panel -->
+  <rect x="36" y="642" width="1160" height="102" rx="14" fill="#0a2a30" stroke="#1b5a62"/>
+  <use href="#i-tf" x="54" y="660" width="26" height="26"/>
+  <text class="d" x="90" y="672" font-size="12.5">Terraform provisioning · terraform/main.tf</text>
+  <text class="f" x="90" y="692" font-size="10.5">Resource group · ACR · user-assigned managed identity · AcrPull role assignment · Log Analytics · Container Apps environment · Container App</text>
+  <text class="f" x="90" y="710" font-size="10.5">Container image references the registry login server · environment and project values are injected as container environment variables</text>
+  <text class="f" x="90" y="728" font-size="10.5">Workload runs in Azure Container Apps — not AKS or App Service. Those services are shown in the separate landing zone and cost dashboard projects.</text>
+  <path d="M985 642 V582" fill="none" stroke="#0fa4af" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text class="a" x="996" y="620" font-size="9.5">provisions</text>
+
+  <!-- security notes -->
+  <line x1="40" y1="774" x2="1200" y2="774" stroke="#1b5a62" stroke-width="1"/>
+  <text class="w" x="40" y="792" font-size="10.5">Current pipeline authentication: service-principal credentials stored as GitHub secrets, with ACR admin enabled. Recommended next hardening: federated OIDC login and ACR admin disabled.</text>
+  <text class="d" x="40" y="810" font-size="10.5">Security strengths verified in the repository: multi-stage image build · container health check · managed identity image pull · environment approval gate for production · Log Analytics retained logs.</text>
+  <text class="f" x="1200" y="828" font-size="10.5" text-anchor="end">Source: github.com/Magela84/containerized-cicd-saas-software</text>
+</svg>

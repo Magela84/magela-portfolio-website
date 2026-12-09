@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="840" viewBox="0 0 1240 840" role="img" aria-labelledby="title desc">
+  <title id="title">Azure Cost Visibility and Optimization Dashboard architecture</title>
+  <desc id="desc">A React single-page dashboard calls an Express API hosted on Azure App Service. The API uses a managed identity and Microsoft Entra ID token to query Azure Cost Management, Consumption, Compute, Network and Monitor APIs. Key Vault supplies secrets, ACR supplies the container image, and RBAC scopes access. Features include cost overview, cost by service, forecasting, idle resource detection, right-sizing and budget alerts.</desc>
+  <defs>
+    <style>
+      .t { font-family: "Segoe UI", Arial, sans-serif; fill: #e6f3f4; }
+      .d { font-family: "Segoe UI", Arial, sans-serif; fill: #9ec4c8; }
+      .f { font-family: "Segoe UI", Arial, sans-serif; fill: #6f9aa0; }
+      .m { font-family: Consolas, "Cascadia Code", monospace; fill: #afdde5; }
+      .mi { font-family: Consolas, "Cascadia Code", monospace; fill: #6f9aa0; }
+      .a { font-family: "Segoe UI", Arial, sans-serif; fill: #0fa4af; }
+      .w { font-family: "Segoe UI", Arial, sans-serif; fill: #d5825f; }
+      .g { font-family: "Segoe UI", Arial, sans-serif; fill: #35c99a; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0fa4af"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f9aa0"/>
+    </marker>
+    <marker id="arrow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d5825f"/>
+    </marker>
+    <symbol id="i-browser" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M2.5 9h19M6 6.6h.01M9 6.6h.01" fill="none" stroke="#afdde5" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-react" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2" fill="#0fa4af"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.4" fill="none" stroke="#afdde5" stroke-width="1.3"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.4" fill="none" stroke="#afdde5" stroke-width="1.3" transform="rotate(60 12 12)"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.4" fill="none" stroke="#afdde5" stroke-width="1.3" transform="rotate(120 12 12)"/>
+    </symbol>
+    <symbol id="i-app" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M6 15.5h5M14 15.5h4M6 8.5h12" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-identity" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M3.5 20c0-3.4 2.5-5.8 5.5-5.8s5.5 2.4 5.5 5.8" fill="none" stroke="#afdde5" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="18" cy="15.5" r="2" fill="none" stroke="#35c99a" stroke-width="1.5"/>
+      <path d="M18 17.5v3M18 20h2" fill="none" stroke="#35c99a" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-token" viewBox="0 0 24 24">
+      <circle cx="8" cy="12" r="4" fill="none" stroke="#35c99a" stroke-width="1.6"/>
+      <path d="M12 12h8M17 12v3M20 12v2" fill="none" stroke="#35c99a" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cost" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M15 8.5c-.7-.7-1.8-1-3-1-1.8 0-3 .9-3 2.2 0 1.4 1.4 1.8 3 2.1 1.8.3 3 .8 3 2.2 0 1.4-1.3 2.2-3 2.2-1.3 0-2.4-.4-3.2-1.1M12 6v12" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-db" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-metrics" viewBox="0 0 24 24">
+      <path d="M3 18h18M6 18v-5M10 18v-8M14 18V7M18 18v-3" fill="none" stroke="#35c99a" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <circle cx="12" cy="15.5" r="1.4" fill="#afdde5"/>
+    </symbol>
+    <symbol id="i-acr" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="8" height="8" rx="1.5" fill="none" stroke="#afdde5" stroke-width="1.5"/>
+      <rect x="13" y="8" width="8" height="8" rx="1.5" fill="none" stroke="#afdde5" stroke-width="1.5"/>
+      <path d="M7 8V5h10v3M7 16v3h10v-3" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-actions" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" fill="none" stroke="#afdde5" stroke-width="1.6"/>
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-aks" viewBox="0 0 24 24">
+      <path d="m12 2.5 8.2 4.7v9.6L12 21.5l-8.2-4.7V7.2L12 2.5Z" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="2.2" fill="none" stroke="#afdde5" stroke-width="1.5"/>
+      <path d="M12 9.8V5.8M9.9 13.2l-3.4 2M14.1 13.2l3.4 2" fill="none" stroke="#afdde5" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24">
+      <path d="M12 2.5 14 8l5.5 2-5.5 2-2 5.5-2-5.5L4.5 10 10 8l2-5.5Z" fill="none" stroke="#d5825f" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M18.5 16.5 19.5 19l2.5 1-2.5 1-1 2.5" fill="none" stroke="#d5825f" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+
+  <rect width="1240" height="840" fill="#061c20"/>
+  <rect width="1240" height="96" fill="#08242a"/>
+  <text class="t" x="40" y="46" font-size="27" font-weight="700">Azure Cost Visibility &amp; Optimization Dashboard</text>
+  <text class="d" x="40" y="74" font-size="13.5">React + Express on Azure App Service · identity-based access to cost and resource APIs · verified against the repository</text>
+  <rect x="1006" y="32" width="198" height="34" rx="17" fill="#0d343b" stroke="#1b5a62"/>
+  <text class="m" x="1105" y="54" font-size="12" text-anchor="middle">React · Express · Azure</text>
+
+  <!-- request flow -->
+  <rect x="40" y="154" width="150" height="90" rx="11" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-browser" x="56" y="172" width="26" height="26"/>
+  <text class="d" x="92" y="186" font-size="12">Browser</text>
+  <text class="f" x="56" y="216" font-size="10.5">HTTPS · same origin</text>
+
+  <rect x="220" y="154" width="190" height="90" rx="11" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-react" x="236" y="172" width="26" height="26"/>
+  <text class="d" x="272" y="186" font-size="12">React SPA</text>
+  <text class="f" x="236" y="216" font-size="10.5">Vite · Tailwind · Recharts</text>
+
+  <rect x="440" y="154" width="220" height="90" rx="11" fill="#0f3d44" stroke="#0fa4af"/>
+  <use href="#i-app" x="456" y="172" width="26" height="26"/>
+  <text class="d" x="492" y="186" font-size="12">Express API</text>
+  <text class="m" x="456" y="216" font-size="10.5">/api/costs · /api/idle · etc.</text>
+
+  <rect x="690" y="154" width="180" height="90" rx="11" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-identity" x="706" y="172" width="26" height="26"/>
+  <text class="d" x="742" y="186" font-size="12">Managed Identity</text>
+  <text class="f" x="706" y="216" font-size="10.5">DefaultAzureCredential</text>
+
+  <rect x="900" y="154" width="160" height="90" rx="11" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-token" x="916" y="172" width="26" height="26"/>
+  <text class="d" x="952" y="186" font-size="12">Microsoft Entra ID</text>
+  <text class="f" x="916" y="216" font-size="10.5">OIDC sign-in · token</text>
+
+  <path d="M190 199 H220" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M410 199 H440" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M660 199 H690" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M870 199 H900" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M980 244 V290" fill="none" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Azure API panel -->
+  <rect x="880" y="290" width="320" height="280" rx="14" fill="#0a2a30" stroke="#1b5a62"/>
+  <text class="mi" x="898" y="316" font-size="11" letter-spacing="1.4">AZURE APIs · RBAC-SCOPED</text>
+  <rect x="898" y="330" width="284" height="58" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-cost" x="910" y="344" width="26" height="26"/>
+  <text class="d" x="946" y="352" font-size="11.5">Cost Management</text>
+  <text class="f" x="946" y="370" font-size="10">actual cost · daily · by service</text>
+  <rect x="898" y="398" width="284" height="58" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-db" x="910" y="412" width="26" height="26"/>
+  <text class="d" x="946" y="420" font-size="11.5">Consumption</text>
+  <text class="f" x="946" y="438" font-size="10">budgets · notifications · thresholds</text>
+  <rect x="898" y="466" width="284" height="76" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-metrics" x="910" y="490" width="26" height="26"/>
+  <text class="d" x="946" y="488" font-size="11.5">Compute · Network · Monitor</text>
+  <text class="f" x="946" y="506" font-size="10">disks · IPs · snapshots · VMs</text>
+  <text class="f" x="946" y="522" font-size="10">14-day CPU metrics for idle scans</text>
+  <text class="f" x="898" y="560" font-size="10">All calls use the app identity and scoped role assignments.</text>
+
+  <!-- return data path -->
+  <path d="M880 310 H650 V244" fill="none" stroke="#0fa4af" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text class="a" x="770" y="302" font-size="9.5" text-anchor="middle">cost + resource data</text>
+
+  <!-- hosting panel -->
+  <rect x="40" y="290" width="380" height="280" rx="14" fill="#0a2a30" stroke="#1b5a62"/>
+  <text class="mi" x="58" y="316" font-size="11" letter-spacing="1.4">HOSTING &amp; DELIVERY</text>
+  <rect x="58" y="330" width="344" height="62" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-app" x="72" y="348" width="26" height="26"/>
+  <text class="d" x="108" y="356" font-size="11.5">Azure App Service · Linux container</text>
+  <text class="f" x="108" y="374" font-size="10">HTTPS only · FTPS disabled · single-origin</text>
+  <rect x="58" y="404" width="344" height="62" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-acr" x="72" y="422" width="26" height="26"/>
+  <text class="d" x="108" y="430" font-size="11.5">Azure Container Registry</text>
+  <text class="f" x="108" y="448" font-size="10">image built from Dockerfile · AcrPull</text>
+  <rect x="58" y="478" width="344" height="62" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+  <use href="#i-actions" x="72" y="496" width="26" height="26"/>
+  <text class="d" x="108" y="504" font-size="11.5">GitHub Actions</text>
+  <text class="f" x="108" y="522" font-size="10">tests · npm audit · frontend build · ACR push</text>
+  <path d="M140 478 V466" fill="none" stroke="#6f9aa0" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-dim)"/>
+
+  <!-- RBAC panel -->
+  <rect x="440" y="290" width="410" height="280" rx="14" fill="#0a2a30" stroke="#1b5a62"/>
+  <text class="mi" x="458" y="316" font-size="11" letter-spacing="1.4">IDENTITY &amp; LEAST PRIVILEGE</text>
+  <text class="f" x="458" y="340" font-size="10.5">Default role assignments on the app identity:</text>
+  <g font-size="10.5">
+    <rect x="458" y="352" width="176" height="26" rx="6" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="m" x="546" y="369" text-anchor="middle">AcrPull</text>
+    <rect x="644" y="352" width="188" height="26" rx="6" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="m" x="738" y="369" text-anchor="middle">Key Vault Secrets User</text>
+    <rect x="458" y="386" width="216" height="26" rx="6" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="m" x="566" y="403" text-anchor="middle">Cost Management Reader</text>
+    <rect x="684" y="386" width="148" height="26" rx="6" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="m" x="758" y="403" text-anchor="middle">Reader</text>
+    <rect x="458" y="420" width="196" height="26" rx="6" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="m" x="556" y="437" text-anchor="middle">Monitoring Reader</text>
+    <rect x="664" y="420" width="168" height="26" rx="6" fill="#3a241c" stroke="#d5825f"/>
+    <text class="w" x="748" y="437" text-anchor="middle">Operator · optional</text>
+  </g>
+  <rect x="458" y="466" width="374" height="82" rx="8" fill="#0f3d44" stroke="#0fa4af"/>
+  <use href="#i-key" x="472" y="482" width="26" height="26"/>
+  <text class="d" x="508" y="490" font-size="11.5">Azure Key Vault</text>
+  <text class="f" x="508" y="508" font-size="10">Secrets resolved at runtime by the managed identity.</text>
+  <text class="w" x="508" y="528" font-size="10">Destructive actions are off by default and RG-scoped when enabled.</text>
+  <path d="M458 500 H420 V380 H220" fill="none" stroke="#6f9aa0" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-dim)"/>
+  <text class="f" x="428" y="492" font-size="9.5" transform="rotate(-90 428 492)">secret refs</text>
+
+  <!-- dashboard capabilities -->
+  <rect x="40" y="604" width="1160" height="150" rx="14" fill="#0a2a30" stroke="#1b5a62"/>
+  <text class="mi" x="58" y="630" font-size="11" letter-spacing="1.4">DASHBOARD CAPABILITIES</text>
+  <g>
+    <rect x="58" y="642" width="172" height="90" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="d" x="144" y="668" font-size="10.5" text-anchor="middle">Cost overview</text>
+    <text class="f" x="144" y="690" font-size="9.5" text-anchor="middle">daily trend · total</text>
+    <text class="f" x="144" y="708" font-size="9.5" text-anchor="middle">date-range picker</text>
+
+    <rect x="244" y="642" width="172" height="90" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="d" x="330" y="668" font-size="10.5" text-anchor="middle">Cost by service</text>
+    <text class="f" x="330" y="690" font-size="9.5" text-anchor="middle">grouped spend</text>
+    <text class="f" x="330" y="708" font-size="9.5" text-anchor="middle">largest services first</text>
+
+    <rect x="430" y="642" width="172" height="90" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="d" x="516" y="668" font-size="10.5" text-anchor="middle">Forecasting</text>
+    <text class="f" x="516" y="690" font-size="9.5" text-anchor="middle">linear regression</text>
+    <text class="f" x="516" y="708" font-size="9.5" text-anchor="middle">budget burn-down</text>
+
+    <rect x="616" y="642" width="172" height="90" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="d" x="702" y="668" font-size="10.5" text-anchor="middle">Idle Resource Hunter</text>
+    <text class="f" x="702" y="690" font-size="9.5" text-anchor="middle">disks · IPs · snapshots</text>
+    <text class="f" x="702" y="708" font-size="9.5" text-anchor="middle">deallocated · idle VMs</text>
+
+    <rect x="802" y="642" width="172" height="90" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="d" x="888" y="668" font-size="10.5" text-anchor="middle">Right-size &amp; scale</text>
+    <text class="f" x="888" y="690" font-size="9.5" text-anchor="middle">CPU + memory band</text>
+    <text class="f" x="888" y="708" font-size="9.5" text-anchor="middle">resize with confirmation</text>
+
+    <rect x="988" y="642" width="172" height="90" rx="8" fill="#0d343b" stroke="#1b5a62"/>
+    <text class="d" x="1074" y="668" font-size="10.5" text-anchor="middle">Budget alerts</text>
+    <text class="f" x="1074" y="690" font-size="9.5" text-anchor="middle">thresholds · forecasted</text>
+    <text class="f" x="1074" y="708" font-size="9.5" text-anchor="middle">email contacts</text>
+  </g>
+  <path d="M420 244 V590 V604" fill="none" stroke="#0fa4af" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text class="a" x="428" y="590" font-size="9.5" transform="rotate(-90 428 590)">renders dashboard data</text>
+
+  <text class="f" x="40" y="786" font-size="10.5">Security posture: production refuses to start without authentication and a subscription · helmet headers · CORS allowlist · CSRF origin checks · rate limits · audit trail</text>
+  <text class="f" x="40" y="806" font-size="10.5">AI Cost Analyst is an optional feature that requires an Anthropic API key stored in Key Vault. It is not required for the core cost, forecasting or optimization views.</text>
+
+  <line x1="40" y1="824" x2="72" y2="824" stroke="#0fa4af" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text class="d" x="82" y="828" font-size="10.5">request / response</text>
+  <line x1="240" y1="824" x2="272" y2="824" stroke="#6f9aa0" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-dim)"/>
+  <text class="d" x="282" y="828" font-size="10.5">configuration / secret reference</text>
+  <text class="f" x="1200" y="828" font-size="10.5" text-anchor="end">Source: github.com/Magela84/azure-cost-dashboard</text>
+</svg>
